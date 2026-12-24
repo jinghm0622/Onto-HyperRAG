@@ -1,8 +1,17 @@
-# From intent to evidence and requirements
+# Onto-HyperRAG for intent translation
 
-[中文指南](README.zh-CN.md) · [Project setup](../README.md) · [Example files](../tests/fixtures/README.md)
+[中文指南](README.zh-CN.md) · [Quick start](../README.md) · [Commands](commands.md)
 
-The [100 test questions](../datatest/intents.json) contain only IDs and intent text. See the [experiment settings](../reproduction/README.md) for the matching knowledge files. This walkthrough uses separate synthetic fixtures.
+## Method
+
+1. **Network-domain ontology design (III-A).** The [ontology](../knowledge/ontology.json) defines six classes — Service, Constraint, Resource, Metric, State and Action. The [schema](../knowledge/schema.json) specifies the allowed source and target types for directed relations.
+2. **Hypergraph construction (III-B).** For automatic extraction, the model identifies concepts, factual blocks and explicit directed relations. [Ontology alignment](../onto-hyperrag/ontology.py) maps aliases to canonical concepts. Each primary hyperedge contains at least three distinct hypernodes. Identical member sets are merged with their source references.
+3. **Dual-channel hypergraph retrieval (III-C).** The hypernode channel expands to incident hyperedges. The hyperedge channel recovers member hypernodes. Both retrieve source text. [Fusion](../onto-hyperrag/operate.py) keeps hyperedge-channel results first, appends unique items from the hypernode channel and preserves both channels' contributions without weighting their scores.
+4. **Hypergraph-guided evidence generation (III-D).** The system reranks candidate hyperedges and selects supporting text. The [evidence package](../onto-hyperrag/evidence.py) supplies the LLM with relevant concepts, higher-order relations and source references for translation into structured network requirements.
+
+## Run the method
+
+The default retrieval threshold is 0.40, with up to 20 initial candidates per channel. See [configuration](../reproduction/README.md) for the encoder and reranking weights.
 
 Run these commands from the project root after installing the dependencies.
 
@@ -37,18 +46,9 @@ Inspect `intent_frame`, `verification` and `evidence`. If no passage is selected
 
 See the [two panels and command-line options](../experiments/ablation/README.md). Run `python -m experiments.ablation --help` at the project root.
 
-## Code map
+## Evaluation
 
-| Stage | Entry point |
-| --- | --- |
-| Ontology and construction | [Concept alignment](../onto-hyperrag/ontology.py), [schema](../onto-hyperrag/ontology_schema.py), [index_documents](../onto-hyperrag/index.py) and [extraction prompts](../onto-hyperrag/prompt.py) |
-| Dual-channel retrieval | [operate.py](../onto-hyperrag/operate.py) expands nodes to incident edges and edges to member nodes. `merge_channel_contexts` combines results with edge-channel items first and preserves channel labels. |
-| Evidence selection | [prepare_translation_evidence](../onto-hyperrag/evidence.py) selects supporting text and hyperedges. The four weights in [config.json](../config.json) rerank hyperedges after fusion. |
-| Translation | [translate](../onto-hyperrag/evidence.py) sends the intent and selected evidence with [task instructions](../onto-hyperrag/vocabulary.py) and [checks the frame](../onto-hyperrag/requirement_alignment.py). |
-| Evaluation | [Five methods](../experiments/baselines.py), [slot matching](../experiments/slots.py), [metrics and bootstrap](../experiments/metrics.py), [execution and profiling](../experiments/runner.py) |
-
-The scorer reads the assigned complexity label from each reference. It scores service, constraint concept, constraint value, action and resource. Conditions supply context. Comparisons preserve operators and units, so `< 17 ms` and `<= 17 ms` differ. See the [command reference](commands.md) for comparison and scoring commands.
-
+The [100 development intents](../datatest/intents.json) contain IDs and questions only. The [evaluation commands](commands.md#evaluation) require separate references for scoring. See [synthetic examples](../tests/fixtures/README.md) for sample inputs.
 
 ## Offline tests
 

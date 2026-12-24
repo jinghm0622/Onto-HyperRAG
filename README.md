@@ -1,8 +1,10 @@
 # Onto-HyperRAG
 
-**Author** · huimin jing
+*Ontology-Guided Hypergraph Retrieval-Augmented Generation for Intent Translation*
 
-Onto-HyperRAG translates natural-language intents into structured network requirements. A network ontology aligns domain concepts, and two retrieval channels recover related concepts and higher-order facts with links to their sources.
+**Repository maintainer** · Huimin Jing
+
+Onto-HyperRAG translates natural-language intents into structured network requirements. The framework aligns network concepts with a domain ontology, retrieves hypernodes and hyperedges through two channels, and provides a language model with structured evidence and source references.
 
 [English guide](docs/README.md) · [中文指南](docs/README.zh-CN.md) · [Source code](onto-hyperrag/) · [Commands](docs/commands.md)
 

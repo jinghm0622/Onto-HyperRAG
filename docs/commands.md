@@ -45,7 +45,7 @@ python -m experiments --data knowledge run --online --intents datatest/intents.j
 
 This command sends queries to the configured models and saves predictions and runtime measurements. Slot scoring is a separate command requiring reference annotations.
 
-Use a new external output directory for each run. The comparison uses the same intents, output vocabulary, chat model and translation instructions for all methods.
+Use a new external output directory for each run. All five methods use the same intents and a common GPT-5.5 backbone by default. The four retrieval-based methods share the same knowledge corpus.
 
 - **Direct LLM** receives the intent with an empty evidence object.
 - **Naive RAG** retrieves text chunks by vector similarity.
@@ -57,10 +57,10 @@ The three retrieval baselines share a plain index built from source text. Onto-H
 
 ## Retrieval ablations
 
-Run the [ablation experiments](../experiments/ablation/README.md) from the project root. These commands use local hashed vectors and require no credentials. The first uses a shared ten-seed budget. The second controls evidence selection on the usual dual-channel retrieval.
+Run the [ablation experiments](../experiments/ablation/README.md) from the project root. These commands use local hashed vectors and require no credentials. The optional `--k10` control limits the initial candidate budget to ten across channels. The second controls evidence selection on the usual dual-channel retrieval.
 
 ```sh
-python -m experiments.ablation --panel A --k10
+python -m experiments.ablation --panel A
 python -m experiments.ablation --panel B
 python -m experiments.ablation --variant no-text-rerank --limit 3
 ```
@@ -78,7 +78,7 @@ python -m experiments --data ../inputs score --predictions ../run
 
 Both commands emit JSON to standard output. The scoring directory must contain one file per method named `direct_llm.json`, `naive_rag.json`, `graphrag.json`, `hyperrag.json` and `onto_hyperrag.json`. Each record has `id`, `question`, `method`, and a `retrieval` object containing the JSON string `response` and the `evidence` object. Retrieved passages carry `source_context_id` and `text` or `content`.
 
-- **Slot F1** pools distinct intent, slot type and normalized value triples. Five types are scored by complexity, by slot type and overall. State conditions are contextual. Numeric formatting is normalized while preserving comparison operators and units.
+- **Slot F1** pools distinct intent, slot type and normalized value triples. The five scored slot types are service, constraint concept, constraint value, action and resource. Network states provide context and are excluded from scoring. Numeric formatting is normalized while preserving comparison operators and units.
 - **Retrieval** reports evidence precision, evidence recall, text concept recall and complete evidence rate for intents with reference sources. The common term-gain filter runs only for retrieval scoring. Use `--filter none` to inspect unfiltered retrieval.
 - **Uncertainty** uses 10,000 paired, intent-level bootstrap draws stratified by complexity. The report includes 95% percentile intervals for micro F1 and the difference between Onto-HyperRAG and each baseline. Set `--samples` and `--seed` to change the draws.
 - **Operational cost** is recorded in the external run directory. It includes build time, index bytes, fresh-process RSS deltas, retrieval and generation latency, and end-to-end timing through verification. Token counts use o200k_base for the final system and user text and visible output. Evidence tokens are the incremental prompt length over an empty evidence object. Provider billing, hidden reasoning and earlier extraction calls are excluded. Change `--memory-repeats` to control repeated index loads.
