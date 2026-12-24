@@ -1,0 +1,46 @@
+{
+  "profile": "onto-hyperrag-v35-source-repaired",
+  "dataset": "datasets/intent_network_v3_5_source_repaired_candidate",
+  "dataset_sha256": {
+    "intent_network_contexts_master.json": "34eef239e5e2abe62fe465d328e1c5a48f8578d6738cc9102f0c6f34db8cffff",
+    "intent_network_hyperedge_schema.json": "b136b204728494127a9311879bbd613c7b5f636f208720b0d8d19a5cfac1ec61",
+    "intent_network_ontology.json": "7844259bca38a3a449a8173369630e02d5d81133f23f433edcd7622853e034db",
+    "hypergraph.json": "01000847e2c6a42a7c4f7bf05a5bf757ddeb6b69ffbb3961c580d61f05b98879",
+    "questions.json": "d89a519a3918842136b3b0ef3ef39005b05fd9ae3b67235394fa7c323675b567"
+  },
+  "paper_candidate_counts": {
+    "contexts": 97,
+    "concepts": 106,
+    "explicit_intents": 100,
+    "primary_hyperedges": 71,
+    "arity_histogram": {
+      "3": 33,
+      "4": 25,
+      "5": 11,
+      "6": 2
+    },
+    "incidence_nonzero": 266
+  },
+  "active_graph_node_count": 98,
+  "chat_model": "gpt-5",
+  "rerank_weights": {
+    "jaccard": 0.4,
+    "semantic_completeness": 0.3,
+    "edge_weight": 0.2,
+    "structural_rank": 0.1
+  },
+  "deployment_defaults": {
+    "chunk_tokens": 1200,
+    "chunk_overlap_tokens": 100,
+    "tokenizer": "gpt-4o-mini",
+    "top_k_per_channel": 20,
+    "cosine_threshold": 0.2,
+    "chunk_filter_score": 2.0,
+    "text_candidate_tokens_per_channel": 1600,
+    "selected_chunks": 6,
+    "selected_hyperedges": 10,
+    "generation_max_completion_tokens": 1800,
+    "extraction_max_completion_tokens": 2400,
+    "offline_embedding_dim": 512
+  }
+}

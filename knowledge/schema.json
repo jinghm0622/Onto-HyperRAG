@@ -1,0 +1,116 @@
+{
+  "schema_version": "onto-hyperrag.intent-network.v3_1_knowledge_candidate",
+  "status": "structure_checked_independent_semantic_review_pending",
+  "candidate_relation_semantics": {
+    "hasService": "A network resource provides or hosts a service.",
+    "requiresMetric": "A service has a measurable performance metric requirement.",
+    "affectsState": "A control action changes an operational state.",
+    "triggersAction": "An observed operational state triggers a control action."
+  },
+  "concept_types": [
+    "service",
+    "constraint",
+    "resource",
+    "metric",
+    "state",
+    "action"
+  ],
+  "hyperedge_rules": {
+    "min_primary_arity": 3,
+    "min_auxiliary_arity": 2,
+    "allowed_types": [
+      "service",
+      "constraint",
+      "resource",
+      "metric",
+      "state",
+      "action"
+    ],
+    "required_primary_types": [],
+    "required_primary_any_of": []
+  },
+  "relation_signatures": {
+    "hasService": {
+      "source_types": [
+        "resource"
+      ],
+      "target_types": [
+        "service"
+      ]
+    },
+    "requiresMetric": {
+      "source_types": [
+        "service"
+      ],
+      "target_types": [
+        "metric"
+      ]
+    },
+    "affectsState": {
+      "source_types": [
+        "action"
+      ],
+      "target_types": [
+        "state"
+      ]
+    },
+    "triggersAction": {
+      "source_types": [
+        "state"
+      ],
+      "target_types": [
+        "action"
+      ]
+    }
+  },
+  "constraint_value_policy": {
+    "allowed_operators": [
+      "<",
+      "<=",
+      "=",
+      ">=",
+      ">"
+    ],
+    "unit_required_for_numeric_values": true,
+    "metric_constraint_separation": "Metric names the measurable quantity; Constraint stores the required threshold or qualitative target."
+  },
+  "temporal_state_policy": {
+    "status": "implemented_optional_metadata; no runtime observations in this corpus",
+    "observation_attributes_required": [
+      "event_time",
+      "source_id"
+    ],
+    "event_time_format": "ISO 8601 timestamp with an explicit timezone offset",
+    "optional_attributes": [
+      "observed_at",
+      "metric_values",
+      "valid_until"
+    ],
+    "storage_field": "temporal_observations",
+    "rule": "A source-scoped edge may hold multiple observations. Each observation is preserved separately; static domain facts do not receive invented timestamps."
+  },
+  "relation_signature_status": "candidate_pending_domain_review",
+  "relation_signature_note": "Directions are explicit modeling choices for validation and must be confirmed against the paper's intended semantics.",
+  "class_semantics": {
+    "service": "Network service or traffic class whose requirements are represented.",
+    "constraint": "Required target, policy, or qualitative service condition.",
+    "resource": "Network resource or forwarding asset used to deliver a service.",
+    "metric": "Measurable quantity used to assess a service or network condition.",
+    "state": "Operational condition label; time-varying observations require explicit timestamps.",
+    "action": "Control or management operation applied to a service or resource."
+  },
+  "service_optional_for_primary_edges": true,
+  "structured_constraint_fields": [
+    "service",
+    "attribute",
+    "metric",
+    "op",
+    "value",
+    "unit",
+    "scope_id",
+    "source_context_id"
+  ],
+  "legacy_constraint_representation": "Generated compatibility view only; compare units as recorded in Slot F1.",
+  "source_rule_storage": "Keep scoped guards, modality and parameters with each edge occurrence. Conditions are interpreted jointly with the source text.",
+  "simulated_policies": "Scope and thresholds apply only in the named simulated testbed. They are not observed states or protocol defaults."
+}

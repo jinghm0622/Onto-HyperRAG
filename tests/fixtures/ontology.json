@@ -1,0 +1,62 @@
+{
+  "lumen_service": {
+    "type": "service",
+    "aliases": [
+      "Lumen stream"
+    ]
+  },
+  "drift_service": {
+    "type": "service",
+    "aliases": [
+      "Drift archive"
+    ]
+  },
+  "amber_path": {
+    "type": "resource",
+    "aliases": [
+      "Amber path"
+    ]
+  },
+  "teal_path": {
+    "type": "resource",
+    "aliases": [
+      "Teal path"
+    ]
+  },
+  "delay": {
+    "type": "metric",
+    "aliases": [
+      "delay"
+    ]
+  },
+  "throughput": {
+    "type": "metric",
+    "aliases": [
+      "throughput"
+    ]
+  },
+  "fast_delivery": {
+    "type": "constraint",
+    "aliases": [
+      "fast delivery"
+    ]
+  },
+  "amber_outage": {
+    "type": "state",
+    "aliases": [
+      "Amber outage"
+    ]
+  },
+  "reroute_lumen": {
+    "type": "action",
+    "aliases": [
+      "reroute Lumen"
+    ]
+  },
+  "pause_drift": {
+    "type": "action",
+    "aliases": [
+      "pause Drift"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "concept_types": [
+    "service",
+    "resource",
+    "metric",
+    "constraint",
+    "state",
+    "action"
+  ],
+  "hyperedge_rules": {
+    "min_primary_arity": 3
+  },
+  "relation_signatures": {
+    "hasService": {
+      "source_types": [
+        "resource"
+      ],
+      "target_types": [
+        "service"
+      ]
+    },
+    "requiresMetric": {
+      "source_types": [
+        "service"
+      ],
+      "target_types": [
+        "metric"
+      ]
+    },
+    "affectsState": {
+      "source_types": [
+        "action"
+      ],
+      "target_types": [
+        "state"
+      ]
+    },
+    "triggersAction": {
+      "source_types": [
+        "state"
+      ],
+      "target_types": [
+        "action"
+      ]
+    }
+  },
+  "constraint_value_policy": {
+    "allowed_operators": [
+      "<",
+      "<=",
+      ">",
+      ">=",
+      "="
+    ]
+  }
+}

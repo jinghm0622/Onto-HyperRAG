@@ -1,0 +1,28 @@
+{
+  "chat_model": "gpt-5.5",
+  "embedding_model": "text-embedding-v1",
+  "embedding_dimension": 1536,
+  "reasoning_effort": "none",
+  "policy_aware_retrieval": true,
+  "v35_cosine_threshold": 0.20,
+  "rerank_weights": {
+    "jaccard": 0.4,
+    "semantic_completeness": 0.3,
+    "edge_weight": 0.2,
+    "structural_rank": 0.1
+  },
+  "deployment_defaults": {
+    "chunk_tokens": 1200,
+    "chunk_overlap_tokens": 100,
+    "tokenizer": "gpt-4o-mini",
+    "top_k_per_channel": 20,
+    "cosine_threshold": 0.40,
+    "chunk_filter_score": 2.0,
+    "text_candidate_tokens_per_channel": 1600,
+    "selected_chunks": 6,
+    "selected_hyperedges": 10,
+    "generation_max_completion_tokens": 1800,
+    "extraction_max_completion_tokens": 2400,
+    "offline_embedding_dim": 512
+  }
+}

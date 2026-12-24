@@ -1,0 +1,4296 @@
+[
+  {
+    "id": "ctx-001",
+    "key": "uav_backhaul_core",
+    "category": "qos_assurance",
+    "text": "UAV video backhaul should be treated as a low-latency real-time service. The controller should keep video latency below 50 ms and reserve bandwidth on available radio backhaul links when the aerial video stream is active.",
+    "concepts": [
+      "bandwidth_reservation",
+      "end_to_end_latency",
+      "guaranteed_bandwidth",
+      "radio_backhaul_link",
+      "uav_video_backhaul_service",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "uav_video_backhaul_service.latency<50ms",
+      "uav_video_backhaul_service.bandwidth=reserved"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "end_to_end_latency",
+          "uav_video_backhaul_service",
+          "ultra_low_latency"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "uav_video_backhaul_service",
+            "target": "end_to_end_latency"
+          }
+        ],
+        "edge_kind": "service_association",
+        "factual_scope": {
+          "scope_id": "ctx-001#latency",
+          "modality": "recommended",
+          "source_spans": [
+            "keep video latency below 50 ms"
+          ],
+          "applicability_note": "The source also qualifies the controller requirement by an active aerial video stream; the numeric bound remains in the unchanged context constraints.",
+          "source_context_id": "ctx-001"
+        },
+        "id": "he-89ca1aac8658ba672bf0f9eb",
+        "occurrence_id": "ctx-001#01"
+      },
+      {
+        "members": [
+          "bandwidth_reservation",
+          "radio_backhaul_link",
+          "uav_video_backhaul_service"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [],
+        "edge_kind": "service_association",
+        "factual_scope": {
+          "scope_id": "ctx-001#reservation",
+          "modality": "recommended",
+          "source_spans": [
+            "reserve bandwidth on available radio backhaul links when the aerial video stream is active"
+          ],
+          "applicability_note": "Use available radio backhaul links while the aerial stream is active; no unsupported numeric reservation is introduced.",
+          "source_context_id": "ctx-001"
+        },
+        "id": "he-e49e51c4b4a505c14a987a6c",
+        "occurrence_id": "ctx-001#02"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-001",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "latency",
+        "metric": "end_to_end_latency",
+        "op": "<",
+        "value": "50",
+        "unit": "ms",
+        "source_context_id": "ctx-001",
+        "scope_id": "ctx-001",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "bandwidth",
+        "metric": null,
+        "op": null,
+        "value": "reserved",
+        "unit": null,
+        "source_context_id": "ctx-001",
+        "scope_id": "ctx-001",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-002",
+    "key": "uav_link_degradation",
+    "category": "resilience",
+    "text": "When a UAV video path experiences link degradation, the controller should avoid the degraded radio backhaul link, steer traffic to an alternate path, and prefer fast reroute over waiting for reactive restoration.",
+    "concepts": [
+      "backup_path",
+      "fast_reroute",
+      "radio_backhaul_degraded",
+      "radio_backhaul_link",
+      "traffic_steering",
+      "uav_video_backhaul_service"
+    ],
+    "constraints": [
+      "uav_video_backhaul_service.degraded_links=avoid"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "fast_reroute",
+          "radio_backhaul_degraded",
+          "radio_backhaul_link",
+          "traffic_steering",
+          "uav_video_backhaul_service"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-002",
+          "modality": "recommended",
+          "guard_and_response": "The UAV radio backhaul link degrades. Steer to an alternate path and prefer fast reroute to reactive restoration.",
+          "state": "radio_backhaul_degraded",
+          "actions": [
+            "traffic_steering",
+            "fast_reroute"
+          ],
+          "service": "uav_video_backhaul_service",
+          "resources": [
+            "radio_backhaul_link",
+            "backup_path"
+          ],
+          "source_context_id": "ctx-002"
+        },
+        "id": "he-0b6856a9623e8489266af86d",
+        "occurrence_id": "ctx-002#01",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-002",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "degraded_links",
+        "metric": null,
+        "op": null,
+        "value": "avoid",
+        "unit": null,
+        "source_context_id": "ctx-002",
+        "scope_id": "ctx-002",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-003",
+    "key": "uav_priority_competition",
+    "category": "cross_service_coordination",
+    "text": "If emergency dispatch traffic shares the same transport region as UAV video backhaul, dispatch traffic has the highest priority. UAV video should keep reliable low-latency delivery by using reserved capacity and alternate paths without starving emergency dispatch.",
+    "concepts": [
+      "backup_path",
+      "bandwidth_reservation",
+      "emergency_dispatch_service",
+      "high_reliability",
+      "priority_scheduling",
+      "traffic_steering",
+      "uav_video_backhaul_service",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "uav_video_backhaul_service.yield_to_emergency_dispatch=true",
+      "uav_video_backhaul_service.alternate_paths=used",
+      "uav_video_backhaul_service.bandwidth=reserved",
+      "emergency_dispatch_service.dispatch_priority=highest"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "emergency_dispatch_service",
+          "priority_scheduling",
+          "uav_video_backhaul_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-0661f8afdc1b4ec05d3ebd8b",
+        "occurrence_id": "ctx-003#01",
+        "edge_kind": "service_association",
+        "relation_assertions": []
+      },
+      {
+        "members": [
+          "backup_path",
+          "bandwidth_reservation",
+          "high_reliability",
+          "uav_video_backhaul_service",
+          "ultra_low_latency"
+        ],
+        "is_auxiliary": false,
+        "id": "he-61916bf86590deef71c87726",
+        "occurrence_id": "ctx-003#02",
+        "edge_kind": "service_association",
+        "relation_assertions": []
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-003",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "yield_to_emergency_dispatch",
+        "metric": null,
+        "op": null,
+        "value": "true",
+        "unit": null,
+        "source_context_id": "ctx-003",
+        "scope_id": "ctx-003",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "alternate_paths",
+        "metric": null,
+        "op": null,
+        "value": "used",
+        "unit": null,
+        "source_context_id": "ctx-003",
+        "scope_id": "ctx-003",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "uav_video_backhaul_service",
+        "attribute": "bandwidth",
+        "metric": null,
+        "op": null,
+        "value": "reserved",
+        "unit": null,
+        "source_context_id": "ctx-003",
+        "scope_id": "ctx-003",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "emergency_dispatch_service",
+        "attribute": "dispatch_priority",
+        "metric": null,
+        "op": null,
+        "value": "highest",
+        "unit": null,
+        "source_context_id": "ctx-003",
+        "scope_id": "ctx-003",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-004",
+    "key": "industrial_core",
+    "category": "qos_assurance",
+    "text": "Industrial control flows should use a deterministic 5G slice and a TSN segment rather than best-effort transport. Priority scheduling and bandwidth reservation keep end-to-end latency below 20 ms and jitter below 5 ms.",
+    "concepts": [
+      "5g_slice",
+      "bandwidth_reservation",
+      "delay_variation",
+      "end_to_end_latency",
+      "industrial_control_service",
+      "low_jitter",
+      "priority_scheduling",
+      "tsn_segment",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "industrial_control_service.latency<20ms",
+      "industrial_control_service.jitter<5ms"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "bandwidth_reservation",
+          "delay_variation",
+          "end_to_end_latency",
+          "industrial_control_service",
+          "priority_scheduling"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "industrial_control_service",
+            "target": "end_to_end_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "industrial_control_service",
+            "target": "delay_variation"
+          }
+        ],
+        "id": "he-733fed5e3572a197ba66a576",
+        "occurrence_id": "ctx-004#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "5g_slice",
+          "industrial_control_service",
+          "tsn_segment"
+        ],
+        "is_auxiliary": false,
+        "id": "he-24d3b136027962cbf2008a5a",
+        "occurrence_id": "ctx-004#02",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-004",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "industrial_control_service",
+        "attribute": "latency",
+        "metric": "end_to_end_latency",
+        "op": "<",
+        "value": "20",
+        "unit": "ms",
+        "source_context_id": "ctx-004",
+        "scope_id": "ctx-004",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "industrial_control_service",
+        "attribute": "jitter",
+        "metric": "delay_variation",
+        "op": "<",
+        "value": "5",
+        "unit": "ms",
+        "source_context_id": "ctx-004",
+        "scope_id": "ctx-004",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-005",
+    "key": "industrial_resilience",
+    "category": "resilience",
+    "text": "When factory control crosses campus and metro domains, the controller traffic should have path protection across the MPLS core and a precomputed backup path. Fast reroute is required to prevent long interruptions during link failure.",
+    "concepts": [
+      "backup_path",
+      "cross_domain_path",
+      "fast_reroute",
+      "high_reliability",
+      "industrial_control_service",
+      "link_down",
+      "mpls_core",
+      "path_protection"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "fast_reroute",
+          "high_reliability",
+          "industrial_control_service",
+          "path_protection"
+        ],
+        "is_auxiliary": false,
+        "id": "he-78bc479e882f7b3486109b1f",
+        "occurrence_id": "ctx-005#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "backup_path",
+          "cross_domain_path",
+          "industrial_control_service",
+          "mpls_core",
+          "path_protection"
+        ],
+        "is_auxiliary": false,
+        "id": "he-94b120626fe606ac91bd234b",
+        "occurrence_id": "ctx-005#02",
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-005#cross-domain-protection",
+          "modality": "recommended",
+          "source_spans": [
+            "When factory control crosses campus and metro domains, the controller traffic should have path protection across the MPLS core and a precomputed backup path."
+          ],
+          "applicability_note": "The cross-domain premise is a scope condition; this fact does not replace the explicit link-failure rule.",
+          "source_context_id": "ctx-005"
+        }
+      },
+      {
+        "members": [
+          "backup_path",
+          "fast_reroute",
+          "industrial_control_service",
+          "link_down",
+          "mpls_core"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "link_down",
+            "target": "fast_reroute"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-005",
+          "modality": "required",
+          "guard_and_response": "During link failure, use fast reroute for the campus–metro MPLS control traffic covered by precomputed protection.",
+          "state": "link_down",
+          "actions": [
+            "fast_reroute"
+          ],
+          "service": "industrial_control_service",
+          "resources": [
+            "mpls_core",
+            "backup_path"
+          ],
+          "source_context_id": "ctx-005"
+        },
+        "id": "he-2d681d98ddbd012aed081154",
+        "occurrence_id": "ctx-005#03",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-005",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-006",
+    "key": "industrial_admission",
+    "category": "slicing_and_isolation",
+    "text": "The low-latency queue for industrial automation should be isolated from bulk replication traffic. Admission control is recommended whenever the real-time slice approaches saturation.",
+    "concepts": [
+      "admission_control",
+      "industrial_control_service",
+      "realtime_slice_near_saturation",
+      "security_isolation"
+    ],
+    "constraints": [
+      "industrial_control_service.queue_isolation=true"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "admission_control",
+          "industrial_control_service",
+          "realtime_slice_near_saturation"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-006",
+          "modality": "recommended",
+          "guard_and_response": "Apply admission control as the real-time slice approaches saturation.",
+          "state": "realtime_slice_near_saturation",
+          "actions": [
+            "admission_control"
+          ],
+          "service": "industrial_control_service",
+          "resources": [],
+          "source_context_id": "ctx-006"
+        },
+        "id": "he-e050c367891f06f5c138111b",
+        "occurrence_id": "ctx-006#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-006",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "industrial_control_service",
+        "attribute": "queue_isolation",
+        "metric": null,
+        "op": null,
+        "value": "true",
+        "unit": null,
+        "source_context_id": "ctx-006",
+        "scope_id": "ctx-006",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-007",
+    "key": "industrial_edge",
+    "category": "edge_placement",
+    "text": "Placing the command broker at the factory edge site keeps control loops local and reduces unnecessary round trips to the regional data center.",
+    "concepts": [
+      "edge_offloading",
+      "edge_site",
+      "industrial_control_service",
+      "regional_datacenter"
+    ],
+    "constraints": [
+      "industrial_control_service.broker_placement=edge"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_offloading",
+          "edge_site",
+          "industrial_control_service",
+          "regional_datacenter"
+        ],
+        "is_auxiliary": false,
+        "id": "he-446924881b2474e04c375a75",
+        "occurrence_id": "ctx-007#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-007",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "industrial_control_service",
+        "attribute": "broker_placement",
+        "metric": null,
+        "op": null,
+        "value": "edge",
+        "unit": null,
+        "source_context_id": "ctx-007",
+        "scope_id": "ctx-007",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-008",
+    "key": "surgery_core",
+    "category": "qos_assurance",
+    "text": "Remote surgery sessions require ultra-low latency, very low jitter, and end-to-end encryption. Priority scheduling should be combined with a deterministic path between the hospital edge and the regional medical data center.",
+    "concepts": [
+      "deterministic_path",
+      "edge_site",
+      "end_to_end_encryption",
+      "low_jitter",
+      "priority_scheduling",
+      "regional_datacenter",
+      "remote_surgery_service",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "remote_surgery_service.latency=ultra low",
+      "remote_surgery_service.jitter=very low",
+      "remote_surgery_service.encryption=mandatory"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "end_to_end_encryption",
+          "low_jitter",
+          "remote_surgery_service",
+          "ultra_low_latency"
+        ],
+        "is_auxiliary": false,
+        "id": "he-cde6e507fa27fc2c7bb6d8ef",
+        "occurrence_id": "ctx-008#01",
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-008#objectives",
+          "modality": "required",
+          "source_spans": [
+            "Remote surgery sessions require ultra-low latency, very low jitter, and end-to-end encryption."
+          ],
+          "source_context_id": "ctx-008"
+        }
+      },
+      {
+        "members": [
+          "deterministic_path",
+          "edge_site",
+          "priority_scheduling",
+          "regional_datacenter",
+          "remote_surgery_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-b9272ee3715082ff265ff3aa",
+        "occurrence_id": "ctx-008#02",
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-008#deployment",
+          "modality": "recommended",
+          "source_spans": [
+            "Priority scheduling should be combined with a deterministic path between the hospital edge and the regional medical data center."
+          ],
+          "applicability_note": "Service scope carries over from the immediately preceding remote-surgery sentence; this is not a mandatory scheduling assertion.",
+          "source_context_id": "ctx-008"
+        }
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-008",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "remote_surgery_service",
+        "attribute": "latency",
+        "metric": "end_to_end_latency",
+        "op": null,
+        "value": "ultra low",
+        "unit": null,
+        "source_context_id": "ctx-008",
+        "scope_id": "ctx-008",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "remote_surgery_service",
+        "attribute": "jitter",
+        "metric": "delay_variation",
+        "op": null,
+        "value": "very low",
+        "unit": null,
+        "source_context_id": "ctx-008",
+        "scope_id": "ctx-008",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "remote_surgery_service",
+        "attribute": "encryption",
+        "metric": null,
+        "op": null,
+        "value": "mandatory",
+        "unit": null,
+        "source_context_id": "ctx-008",
+        "scope_id": "ctx-008",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-009",
+    "key": "surgery_resilience",
+    "category": "resilience",
+    "text": "To maintain continuity during link degradation, surgical media and control channels should use packet duplication over a primary and backup path. Path protection is preferred over reactive restoration for this service.",
+    "concepts": [
+      "backup_path",
+      "high_availability",
+      "high_reliability",
+      "packet_duplication",
+      "path_protection",
+      "remote_surgery_service"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "high_availability",
+          "packet_duplication",
+          "path_protection",
+          "remote_surgery_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-7d4756d0e144f56a42f19593",
+        "occurrence_id": "ctx-009#01",
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-009#continuity",
+          "modality": "recommended",
+          "source_spans": [
+            "To maintain continuity during link degradation",
+            "Path protection is preferred over reactive restoration for this service."
+          ],
+          "applicability_note": "A continuity-focused canonicalization choice under the existing ontology; degradation and the recommended/preferred modality remain part of the source scope. No unconditional triggersAction assertion is added.",
+          "source_context_id": "ctx-009"
+        }
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-009",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-010",
+    "key": "surgery_security",
+    "category": "security",
+    "text": "Remote surgery traffic should pass through a secure gateway and be separated from ordinary imaging traffic by micro-segmentation policies. Shared best-effort queues are not acceptable for the surgical slice.",
+    "concepts": [
+      "micro_segmentation",
+      "remote_surgery_service",
+      "secure_gateway",
+      "security_isolation"
+    ],
+    "constraints": [
+      "remote_surgery_service.shared_best_effort_queue=not acceptable"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "micro_segmentation",
+          "remote_surgery_service",
+          "secure_gateway",
+          "security_isolation"
+        ],
+        "is_auxiliary": false,
+        "id": "he-c659dcafd8ffd491e3f44552",
+        "occurrence_id": "ctx-010#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-010",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "remote_surgery_service",
+        "attribute": "shared_best_effort_queue",
+        "metric": null,
+        "op": null,
+        "value": "not acceptable",
+        "unit": null,
+        "source_context_id": "ctx-010",
+        "scope_id": "ctx-010",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-011",
+    "key": "surgery_placement",
+    "category": "edge_placement",
+    "text": "Inference functions that assist robotic guidance should be hosted at a nearby edge site so that feedback loops do not depend on a distant cloud round trip.",
+    "concepts": [
+      "edge_offloading",
+      "edge_site",
+      "remote_surgery_service"
+    ],
+    "constraints": [
+      "remote_surgery_service.inference_placement=edge"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_offloading",
+          "edge_site",
+          "remote_surgery_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-ac4cd1e178e94211e2a22724",
+        "occurrence_id": "ctx-011#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-011",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "remote_surgery_service",
+        "attribute": "inference_placement",
+        "metric": null,
+        "op": null,
+        "value": "edge",
+        "unit": null,
+        "source_context_id": "ctx-011",
+        "scope_id": "ctx-011",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-012",
+    "key": "arvr_core",
+    "category": "qos_assurance",
+    "text": "AR/VR training traffic needs low latency and guaranteed bandwidth because delayed rendering breaks user immersion. Bandwidth reservation should be used for the media stream while rendering assistance can be offloaded to the edge site.",
+    "concepts": [
+      "ar_vr_training_service",
+      "bandwidth_reservation",
+      "edge_offloading",
+      "edge_site",
+      "guaranteed_bandwidth",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "ar_vr_training_service.latency=low"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "ar_vr_training_service",
+          "bandwidth_reservation",
+          "guaranteed_bandwidth",
+          "ultra_low_latency"
+        ],
+        "is_auxiliary": false,
+        "id": "he-06ff2a940666e10e1a80f210",
+        "occurrence_id": "ctx-012#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "ar_vr_training_service",
+          "edge_offloading",
+          "edge_site"
+        ],
+        "is_auxiliary": false,
+        "id": "he-a46dfe10d123226fa8bd25e0",
+        "occurrence_id": "ctx-012#02",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-012",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "ar_vr_training_service",
+        "attribute": "latency",
+        "metric": "end_to_end_latency",
+        "op": null,
+        "value": "low",
+        "unit": null,
+        "source_context_id": "ctx-012",
+        "scope_id": "ctx-012",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-013",
+    "key": "arvr_breakout",
+    "category": "traffic_steering",
+    "text": "When training rooms consume local content, traffic should use local breakout instead of traversing the regional core. Local breakout reduces backhaul load and stabilizes response time.",
+    "concepts": [
+      "ar_vr_training_service",
+      "local_breakout",
+      "local_training_content"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "ar_vr_training_service",
+          "local_breakout",
+          "local_training_content"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-dec8e938049275d3d4b7145c",
+        "occurrence_id": "ctx-013#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-013",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-014",
+    "key": "arvr_admission",
+    "category": "qos_assurance",
+    "text": "Admission control should be applied before admitting extra immersive sessions if the reserved media bandwidth is exhausted.",
+    "concepts": [
+      "admission_control",
+      "ar_vr_training_service",
+      "reserved_media_bandwidth_exhausted"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "admission_control",
+          "ar_vr_training_service",
+          "reserved_media_bandwidth_exhausted"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "reserved_media_bandwidth_exhausted",
+            "target": "admission_control"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-014",
+          "modality": "prescribed",
+          "guard_and_response": "Reserved media bandwidth is exhausted and additional immersive sessions request admission.",
+          "state": "reserved_media_bandwidth_exhausted",
+          "actions": [
+            "admission_control"
+          ],
+          "service": "ar_vr_training_service",
+          "resources": [],
+          "source_context_id": "ctx-014"
+        },
+        "id": "he-22c9533ce491d19836dfc09c",
+        "occurrence_id": "ctx-014#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-014",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-015",
+    "key": "arvr_balance",
+    "category": "traffic_steering",
+    "text": "If immersive guidance is shared across multiple campuses, the inter-site flow should use load balancing across parallel paths without violating the reserved bandwidth floor.",
+    "concepts": [
+      "ar_vr_training_service",
+      "cross_domain_path",
+      "guaranteed_bandwidth",
+      "load_balancing"
+    ],
+    "constraints": [
+      "ar_vr_training_service.bandwidth_floor=maintained"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "ar_vr_training_service",
+          "cross_domain_path",
+          "guaranteed_bandwidth",
+          "load_balancing"
+        ],
+        "is_auxiliary": false,
+        "id": "he-7bf809cd9865da953ab13e4b",
+        "occurrence_id": "ctx-015#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-015",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "ar_vr_training_service",
+        "attribute": "bandwidth_floor",
+        "metric": null,
+        "op": null,
+        "value": "maintained",
+        "unit": null,
+        "source_context_id": "ctx-015",
+        "scope_id": "ctx-015",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-016",
+    "key": "video_core",
+    "category": "qos_assurance",
+    "text": "Enterprise video conferences are sensitive to jitter and packet loss but do not need the same latency target as robotic control. Queue shaping and bandwidth reservation help preserve call quality during busy hours.",
+    "concepts": [
+      "bandwidth_reservation",
+      "low_jitter",
+      "low_packet_loss",
+      "queue_shaping",
+      "video_conference_service"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "bandwidth_reservation",
+          "low_jitter",
+          "low_packet_loss",
+          "queue_shaping",
+          "video_conference_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-830a143f63c9f46ffbf3ad67",
+        "occurrence_id": "ctx-016#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-016",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-017",
+    "key": "video_breakout",
+    "category": "traffic_steering",
+    "text": "For SaaS meeting platforms, branch traffic should use local breakout at the nearest gateway rather than hairpinning through the headquarters data center.",
+    "concepts": [
+      "branch_gateway",
+      "local_breakout",
+      "video_conference_service"
+    ],
+    "constraints": [
+      "video_conference_service.egress=nearest gateway",
+      "video_conference_service.headquarters_hairpinning=avoid"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "branch_gateway",
+          "local_breakout",
+          "video_conference_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-b367fb3c77ccf716efb8e073",
+        "occurrence_id": "ctx-017#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-017",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "video_conference_service",
+        "attribute": "egress",
+        "metric": null,
+        "op": null,
+        "value": "nearest gateway",
+        "unit": null,
+        "source_context_id": "ctx-017",
+        "scope_id": "ctx-017",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "video_conference_service",
+        "attribute": "headquarters_hairpinning",
+        "metric": null,
+        "op": null,
+        "value": "avoid",
+        "unit": null,
+        "source_context_id": "ctx-017",
+        "scope_id": "ctx-017",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-018",
+    "key": "video_sdwan",
+    "category": "traffic_steering",
+    "text": "An SD-WAN overlay can steer video sessions around congested WAN segments. A WAN optimizer may be used for non-real-time collaboration traffic, but delay-sensitive interactive media should avoid excessive processing.",
+    "concepts": [
+      "congested",
+      "sdwan_overlay",
+      "traffic_steering",
+      "video_conference_service",
+      "wan_optimizer"
+    ],
+    "constraints": [
+      "video_conference_service.excess_processing=avoid"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "congested",
+          "sdwan_overlay",
+          "traffic_steering",
+          "video_conference_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-bede9d45830f673a6abd2974",
+        "occurrence_id": "ctx-018#01",
+        "edge_kind": "state_action_resource",
+        "relation_assertions": []
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-018",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "video_conference_service",
+        "attribute": "excess_processing",
+        "metric": null,
+        "op": null,
+        "value": "avoid",
+        "unit": null,
+        "source_context_id": "ctx-018",
+        "scope_id": "ctx-018",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-019",
+    "key": "video_balance",
+    "category": "traffic_steering",
+    "text": "When executive meetings require continuity, the controller can rebalance video streams across multiple WAN links instead of letting a single congested path carry the full load.",
+    "concepts": [
+      "high_availability",
+      "load_balancing",
+      "traffic_steering",
+      "video_conference_service"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "high_availability",
+          "load_balancing",
+          "video_conference_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-c317cff8c77432f62da6dde9",
+        "occurrence_id": "ctx-019#01",
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-019#continuity-balancing",
+          "modality": "permitted",
+          "source_spans": [
+            "When executive meetings require continuity",
+            "rebalance video streams across multiple WAN links instead of letting a single congested path carry the full load"
+          ],
+          "applicability_note": "The explicit premise is a continuity requirement. A congested path is the contrasted forwarding situation, not an exclusive trigger or a measured current state.",
+          "source_context_id": "ctx-019"
+        }
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-019",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-020",
+    "key": "camera_core",
+    "category": "qos_assurance",
+    "text": "High-definition security camera streams need sustained bandwidth and can tolerate slightly higher latency than control traffic. Edge offloading can preprocess video summaries before forwarding important clips.",
+    "concepts": [
+      "edge_offloading",
+      "edge_site",
+      "guaranteed_bandwidth",
+      "security_camera_service"
+    ],
+    "constraints": [
+      "security_camera_service.bandwidth=sustained"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_offloading",
+          "edge_site",
+          "guaranteed_bandwidth",
+          "security_camera_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-097dc122633258c29444b16f",
+        "occurrence_id": "ctx-020#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-020",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "security_camera_service",
+        "attribute": "bandwidth",
+        "metric": null,
+        "op": null,
+        "value": "sustained",
+        "unit": null,
+        "source_context_id": "ctx-020",
+        "scope_id": "ctx-020",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-021",
+    "key": "camera_sfc",
+    "category": "sfc_and_security",
+    "text": "Camera streams sent to a central analytics platform should traverse a service function chain that includes a firewall cluster and an IDS service. Deep packet inspection is useful for detecting abnormal upload behavior.",
+    "concepts": [
+      "anomaly_detection",
+      "deep_packet_inspection",
+      "firewall_cluster",
+      "ids_service",
+      "security_camera_service",
+      "service_function_chaining"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "firewall_cluster",
+          "ids_service",
+          "security_camera_service",
+          "service_function_chaining"
+        ],
+        "is_auxiliary": false,
+        "id": "he-bcce8d881271a6e533f574d9",
+        "occurrence_id": "ctx-021#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-021",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-022",
+    "key": "camera_breakout",
+    "category": "traffic_steering",
+    "text": "If a site has a local analytics cluster, the video stream should use local breakout so that only alerts and archived clips cross the WAN.",
+    "concepts": [
+      "edge_site",
+      "local_breakout",
+      "security_camera_service"
+    ],
+    "constraints": [
+      "security_camera_service.wan_content=alerts and archived clips"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_site",
+          "local_breakout",
+          "security_camera_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-af0da9b0cd43908610ee8c16",
+        "occurrence_id": "ctx-022#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-022",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "security_camera_service",
+        "attribute": "wan_content",
+        "metric": null,
+        "op": null,
+        "value": "alerts and archived clips",
+        "unit": null,
+        "source_context_id": "ctx-022",
+        "scope_id": "ctx-022",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-023",
+    "key": "camera_burst",
+    "category": "traffic_steering",
+    "text": "When many cameras switch to alarm mode at once, queue shaping and burst-aware load balancing keep the uplink from collapsing.",
+    "concepts": [
+      "access_uplink",
+      "burst_tolerance",
+      "camera_alarm_burst",
+      "load_balancing",
+      "queue_shaping",
+      "security_camera_service"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "burst_tolerance",
+          "load_balancing",
+          "queue_shaping",
+          "security_camera_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-6d07e171ac98d8609ac29867",
+        "occurrence_id": "ctx-023#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "access_uplink",
+          "camera_alarm_burst",
+          "load_balancing",
+          "queue_shaping",
+          "security_camera_service"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "camera_alarm_burst",
+            "target": "queue_shaping"
+          },
+          {
+            "relation": "triggersAction",
+            "source": "camera_alarm_burst",
+            "target": "load_balancing"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-023",
+          "modality": "prescribed",
+          "guard_and_response": "Many cameras enter alarm mode together; shape and balance that burst on the uplink.",
+          "state": "camera_alarm_burst",
+          "actions": [
+            "queue_shaping",
+            "load_balancing"
+          ],
+          "service": "security_camera_service",
+          "resources": [
+            "access_uplink"
+          ],
+          "source_context_id": "ctx-023"
+        },
+        "id": "he-21a8d5e64ecbc7f03685faaa",
+        "occurrence_id": "ctx-023#02",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-023",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-024",
+    "key": "branch_core",
+    "category": "traffic_steering",
+    "text": "Business applications from branch offices should use an SD-WAN overlay with encrypted tunnels between the branch gateway and the secure gateway. Traffic steering can then select the best WAN underlay per application class.",
+    "concepts": [
+      "branch_gateway",
+      "branch_office_service",
+      "sdwan_overlay",
+      "secure_gateway",
+      "traffic_steering"
+    ],
+    "constraints": [
+      "branch_office_service.overlay=encrypted"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "branch_gateway",
+          "branch_office_service",
+          "sdwan_overlay",
+          "secure_gateway"
+        ],
+        "is_auxiliary": false,
+        "id": "he-f348fa974555c60e49173d21",
+        "occurrence_id": "ctx-024#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "branch_office_service",
+          "sdwan_overlay",
+          "traffic_steering"
+        ],
+        "is_auxiliary": false,
+        "id": "he-aa3ff8e6a694e7878e3d3b74",
+        "occurrence_id": "ctx-024#02",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-024",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "branch_office_service",
+        "attribute": "overlay",
+        "metric": null,
+        "op": null,
+        "value": "encrypted",
+        "unit": null,
+        "source_context_id": "ctx-024",
+        "scope_id": "ctx-024",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-025",
+    "key": "branch_sfc",
+    "category": "sfc_and_security",
+    "text": "Unknown Internet-bound application flows from the branch should traverse a service function chain with a firewall cluster before local breakout is allowed.",
+    "concepts": [
+      "branch_office_service",
+      "firewall_cluster",
+      "local_breakout",
+      "service_function_chaining"
+    ],
+    "constraints": [
+      "branch_office_service.unknown_internet_flows=inspect first"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "branch_office_service",
+          "firewall_cluster",
+          "local_breakout",
+          "service_function_chaining"
+        ],
+        "is_auxiliary": false,
+        "id": "he-c3106df562427d3b79999eb6",
+        "occurrence_id": "ctx-025#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-025",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "branch_office_service",
+        "attribute": "unknown_internet_flows",
+        "metric": null,
+        "op": null,
+        "value": "inspect first",
+        "unit": null,
+        "source_context_id": "ctx-025",
+        "scope_id": "ctx-025",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-026",
+    "key": "branch_isolation",
+    "category": "security",
+    "text": "Sensitive finance and HR flows should be isolated from guest Wi-Fi traffic by micro-segmentation rules rather than relying only on VLAN naming.",
+    "concepts": [
+      "branch_office_service",
+      "micro_segmentation",
+      "security_isolation"
+    ],
+    "constraints": [
+      "branch_office_service.finance_guest_separation=true"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "branch_office_service",
+          "micro_segmentation",
+          "security_isolation"
+        ],
+        "is_auxiliary": false,
+        "id": "he-f8d97a4fbf6ee94bffedf770",
+        "occurrence_id": "ctx-026#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-026",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "branch_office_service",
+        "attribute": "finance_guest_separation",
+        "metric": null,
+        "op": null,
+        "value": "true",
+        "unit": null,
+        "source_context_id": "ctx-026",
+        "scope_id": "ctx-026",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-027",
+    "key": "branch_resilience",
+    "category": "resilience",
+    "text": "If one WAN provider becomes unstable, the controller should redirect the branch overlay to an alternate path without tearing down the application session.",
+    "concepts": [
+      "backup_path",
+      "branch_office_service",
+      "sdwan_overlay",
+      "traffic_steering",
+      "wan_provider_unstable"
+    ],
+    "constraints": [
+      "branch_office_service.session_continuity=required"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "branch_office_service",
+          "sdwan_overlay",
+          "traffic_steering",
+          "wan_provider_unstable"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-027",
+          "modality": "recommended",
+          "guard_and_response": "Redirect the branch overlay to an alternate path if a WAN provider becomes unstable; preserve the application session.",
+          "state": "wan_provider_unstable",
+          "actions": [
+            "traffic_steering"
+          ],
+          "service": "branch_office_service",
+          "resources": [
+            "sdwan_overlay",
+            "backup_path"
+          ],
+          "source_context_id": "ctx-027"
+        },
+        "id": "he-93338990725e94db4fae88fa",
+        "occurrence_id": "ctx-027#01",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-027",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "branch_office_service",
+        "attribute": "session_continuity",
+        "metric": null,
+        "op": null,
+        "value": "required",
+        "unit": null,
+        "source_context_id": "ctx-027",
+        "scope_id": "ctx-027",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-028",
+    "key": "dr_core",
+    "category": "traffic_steering",
+    "text": "Disaster recovery replication between data centers requires predictable throughput but should not starve interactive traffic. Rate limiting and scheduled bandwidth windows keep replication efficient without harming high-priority services.",
+    "concepts": [
+      "disaster_recovery_replication_service",
+      "rate_limiting",
+      "scheduled_bandwidth_window"
+    ],
+    "constraints": [
+      "disaster_recovery_replication_service.throughput=predictable",
+      "disaster_recovery_replication_service.scheduled_bandwidth_windows=used",
+      "disaster_recovery_replication_service.interactive_starvation=avoid"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "disaster_recovery_replication_service",
+          "rate_limiting",
+          "scheduled_bandwidth_window"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-4245918201f4670e949a8a5c",
+        "occurrence_id": "ctx-028#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-028",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "disaster_recovery_replication_service",
+        "attribute": "throughput",
+        "metric": null,
+        "op": null,
+        "value": "predictable",
+        "unit": null,
+        "source_context_id": "ctx-028",
+        "scope_id": "ctx-028",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "disaster_recovery_replication_service",
+        "attribute": "scheduled_bandwidth_windows",
+        "metric": null,
+        "op": null,
+        "value": "used",
+        "unit": null,
+        "source_context_id": "ctx-028",
+        "scope_id": "ctx-028",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "disaster_recovery_replication_service",
+        "attribute": "interactive_starvation",
+        "metric": null,
+        "op": null,
+        "value": "avoid",
+        "unit": null,
+        "source_context_id": "ctx-028",
+        "scope_id": "ctx-028",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-029",
+    "key": "dr_paths",
+    "category": "resilience",
+    "text": "Large replication jobs can be split across multiple WAN links through load balancing, while a backup path remains available for failover.",
+    "concepts": [
+      "backup_path",
+      "disaster_recovery_replication_service",
+      "load_balancing"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "disaster_recovery_replication_service",
+          "load_balancing"
+        ],
+        "is_auxiliary": false,
+        "id": "he-83bea1ea1bcd280feefb167b",
+        "occurrence_id": "ctx-029#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-029",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-030",
+    "key": "dr_steering",
+    "category": "traffic_steering",
+    "text": "Traffic steering should move bulk replication away from links carrying industrial control or remote surgery during contention.",
+    "concepts": [
+      "disaster_recovery_replication_service",
+      "industrial_control_service",
+      "remote_surgery_service",
+      "traffic_steering"
+    ],
+    "constraints": [
+      "disaster_recovery_replication_service.critical_service_contention=avoid"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "disaster_recovery_replication_service",
+          "industrial_control_service",
+          "traffic_steering"
+        ],
+        "is_auxiliary": false,
+        "id": "he-6f4d87b7107b0b3a1a54b320",
+        "occurrence_id": "ctx-030#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "disaster_recovery_replication_service",
+          "remote_surgery_service",
+          "traffic_steering"
+        ],
+        "is_auxiliary": false,
+        "id": "he-94778e96b8c7fa39d5aa2e72",
+        "occurrence_id": "ctx-030#02",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-030",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "disaster_recovery_replication_service",
+        "attribute": "critical_service_contention",
+        "metric": null,
+        "op": null,
+        "value": "avoid",
+        "unit": null,
+        "source_context_id": "ctx-030",
+        "scope_id": "ctx-030",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-031",
+    "key": "dr_security",
+    "category": "security",
+    "text": "Replication flows that carry regulated records should use end-to-end encryption and a secure gateway at each data center.",
+    "concepts": [
+      "disaster_recovery_replication_service",
+      "end_to_end_encryption",
+      "secure_gateway"
+    ],
+    "constraints": [
+      "disaster_recovery_replication_service.encryption=mandatory"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "disaster_recovery_replication_service",
+          "end_to_end_encryption",
+          "secure_gateway"
+        ],
+        "is_auxiliary": false,
+        "id": "he-5e14937db748d0d41b4d1afd",
+        "occurrence_id": "ctx-031#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-031",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "disaster_recovery_replication_service",
+        "attribute": "encryption",
+        "metric": null,
+        "op": null,
+        "value": "mandatory",
+        "unit": null,
+        "source_context_id": "ctx-031",
+        "scope_id": "ctx-031",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-032",
+    "key": "emergency_core",
+    "category": "qos_assurance",
+    "text": "Emergency dispatch voice and incident signaling need both ultra-low latency and very high availability. Priority scheduling is mandatory, and the controller should reserve bandwidth even during congestion.",
+    "concepts": [
+      "bandwidth_reservation",
+      "congested",
+      "emergency_dispatch_service",
+      "high_availability",
+      "priority_scheduling",
+      "ultra_low_latency"
+    ],
+    "constraints": [
+      "emergency_dispatch_service.latency=ultra low",
+      "emergency_dispatch_service.availability=very high"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "emergency_dispatch_service",
+          "high_availability",
+          "ultra_low_latency"
+        ],
+        "is_auxiliary": false,
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "id": "he-8e4a606f9d5c33b80075b63d",
+        "occurrence_id": "ctx-032#01"
+      },
+      {
+        "members": [
+          "bandwidth_reservation",
+          "congested",
+          "emergency_dispatch_service",
+          "priority_scheduling"
+        ],
+        "is_auxiliary": false,
+        "edge_kind": "service_association",
+        "relation_assertions": [],
+        "factual_scope": {
+          "scope_id": "ctx-032#operations",
+          "source_context_id": "ctx-032",
+          "modality": "mandatory_scheduling_and_recommended_reservation",
+          "guard_and_response": "Priority scheduling is mandatory, and the controller should reserve bandwidth even during congestion.",
+          "applicability_note": "Includes congestion; congestion is not an exclusive trigger.",
+          "service": "emergency_dispatch_service",
+          "actions": [
+            "priority_scheduling",
+            "bandwidth_reservation"
+          ]
+        },
+        "id": "he-349ea1e63540726150a58981",
+        "occurrence_id": "ctx-032#02"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-032",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "emergency_dispatch_service",
+        "attribute": "latency",
+        "metric": "end_to_end_latency",
+        "op": null,
+        "value": "ultra low",
+        "unit": null,
+        "source_context_id": "ctx-032",
+        "scope_id": "ctx-032",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      },
+      {
+        "service": "emergency_dispatch_service",
+        "attribute": "availability",
+        "metric": null,
+        "op": null,
+        "value": "very high",
+        "unit": null,
+        "source_context_id": "ctx-032",
+        "scope_id": "ctx-032",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-033",
+    "key": "emergency_dup",
+    "category": "resilience",
+    "text": "Critical dispatch flows should use packet duplication over diverse WAN paths so that a single path failure does not interrupt coordination.",
+    "concepts": [
+      "emergency_dispatch_service",
+      "high_reliability",
+      "packet_duplication"
+    ],
+    "constraints": [
+      "emergency_dispatch_service.failure_tolerance=single path failure"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "emergency_dispatch_service",
+          "high_reliability",
+          "packet_duplication"
+        ],
+        "is_auxiliary": false,
+        "id": "he-c9cb1b280730f3a783150875",
+        "occurrence_id": "ctx-033#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-033",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "emergency_dispatch_service",
+        "attribute": "failure_tolerance",
+        "metric": null,
+        "op": null,
+        "value": "single path failure",
+        "unit": null,
+        "source_context_id": "ctx-033",
+        "scope_id": "ctx-033",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-034",
+    "key": "emergency_reroute",
+    "category": "resilience",
+    "text": "Fast reroute inside the MPLS core is preferred for dispatch traffic because restoring the path after failure is slower than switching to a precomputed alternate.",
+    "concepts": [
+      "backup_path",
+      "emergency_dispatch_service",
+      "fast_reroute",
+      "mpls_core"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "backup_path",
+          "emergency_dispatch_service",
+          "fast_reroute",
+          "mpls_core"
+        ],
+        "is_auxiliary": false,
+        "id": "he-c6cd6aa78098953a02a7b1b9",
+        "occurrence_id": "ctx-034#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-034",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-035",
+    "key": "emergency_security",
+    "category": "security",
+    "text": "Dispatch terminals in mobile command vehicles should connect through a secure gateway, and their traffic should remain isolated from public broadband sessions.",
+    "concepts": [
+      "emergency_dispatch_service",
+      "secure_gateway",
+      "security_isolation"
+    ],
+    "constraints": [
+      "emergency_dispatch_service.public_broadband_separation=true"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "emergency_dispatch_service",
+          "secure_gateway",
+          "security_isolation"
+        ],
+        "is_auxiliary": false,
+        "id": "he-870201747b7374407ec98bf0",
+        "occurrence_id": "ctx-035#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-035",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "emergency_dispatch_service",
+        "attribute": "public_broadband_separation",
+        "metric": null,
+        "op": null,
+        "value": "true",
+        "unit": null,
+        "source_context_id": "ctx-035",
+        "scope_id": "ctx-035",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-036",
+    "key": "telemetry_core",
+    "category": "traffic_steering",
+    "text": "IoT telemetry from moving assets requires mobility continuity more than ultra-low latency. Edge aggregation and telemetry feedback help the controller smooth bursty updates before they hit the WAN.",
+    "concepts": [
+      "burst_tolerance",
+      "edge_offloading",
+      "edge_site",
+      "iot_telemetry_service",
+      "mobility_continuity",
+      "telemetry_feedback"
+    ],
+    "constraints": [
+      "iot_telemetry_service.aggregation_location=edge"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_offloading",
+          "edge_site",
+          "iot_telemetry_service",
+          "mobility_continuity",
+          "telemetry_feedback"
+        ],
+        "is_auxiliary": false,
+        "id": "he-5205c4b9041b0ee80bdc1791",
+        "occurrence_id": "ctx-036#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "burst_tolerance",
+          "iot_telemetry_service",
+          "telemetry_feedback"
+        ],
+        "is_auxiliary": false,
+        "id": "he-d2244a412651913234622d91",
+        "occurrence_id": "ctx-036#02",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-036",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "iot_telemetry_service",
+        "attribute": "aggregation_location",
+        "metric": null,
+        "op": null,
+        "value": "edge",
+        "unit": null,
+        "source_context_id": "ctx-036",
+        "scope_id": "ctx-036",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-037",
+    "key": "telemetry_balance",
+    "category": "traffic_steering",
+    "text": "When thousands of sensors report after a common event, load balancing across collectors and queue shaping on the uplink reduce burst loss.",
+    "concepts": [
+      "access_uplink",
+      "burst_tolerance",
+      "iot_report_burst",
+      "iot_telemetry_service",
+      "load_balancing",
+      "queue_shaping",
+      "telemetry_collector_pool"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "burst_tolerance",
+          "iot_telemetry_service",
+          "load_balancing",
+          "queue_shaping"
+        ],
+        "is_auxiliary": false,
+        "id": "he-04bde859ec797f011ab0f341",
+        "occurrence_id": "ctx-037#01",
+        "edge_kind": "service_association"
+      },
+      {
+        "members": [
+          "access_uplink",
+          "iot_report_burst",
+          "iot_telemetry_service",
+          "load_balancing",
+          "queue_shaping",
+          "telemetry_collector_pool"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "iot_report_burst",
+            "target": "load_balancing"
+          },
+          {
+            "relation": "triggersAction",
+            "source": "iot_report_burst",
+            "target": "queue_shaping"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "scope_id": "ctx-037",
+          "modality": "prescribed",
+          "guard_and_response": "When many sensors report after the same event, balance the load across collectors and shape the uplink queues.",
+          "state": "iot_report_burst",
+          "actions": [
+            "load_balancing",
+            "queue_shaping"
+          ],
+          "service": "iot_telemetry_service",
+          "resources": [
+            "telemetry_collector_pool",
+            "access_uplink"
+          ],
+          "source_context_id": "ctx-037"
+        },
+        "id": "he-8d046833528c07af895e7c06",
+        "occurrence_id": "ctx-037#02",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-037",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-038",
+    "key": "telemetry_security",
+    "category": "security",
+    "text": "Telemetry devices should use encrypted sessions through a secure gateway, especially when they roam across public access networks.",
+    "concepts": [
+      "encrypted_telemetry_session",
+      "iot_telemetry_service",
+      "public_access_network",
+      "secure_gateway"
+    ],
+    "constraints": [
+      "iot_telemetry_service.sessions=encrypted"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "encrypted_telemetry_session",
+          "iot_telemetry_service",
+          "public_access_network",
+          "secure_gateway"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-0b82cd813081544e5e26a40d",
+        "occurrence_id": "ctx-038#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-038",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "iot_telemetry_service",
+        "attribute": "sessions",
+        "metric": null,
+        "op": null,
+        "value": "encrypted",
+        "unit": null,
+        "source_context_id": "ctx-038",
+        "scope_id": "ctx-038",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-039",
+    "key": "telemetry_breakout",
+    "category": "traffic_steering",
+    "text": "If site-level automation only needs local telemetry analytics, the controller can use local breakout and forward summary events to the regional data center.",
+    "concepts": [
+      "edge_site",
+      "iot_telemetry_service",
+      "local_breakout",
+      "regional_datacenter"
+    ],
+    "constraints": [
+      "iot_telemetry_service.core_feed=summary only"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "iot_telemetry_service",
+          "local_breakout",
+          "regional_datacenter"
+        ],
+        "is_auxiliary": false,
+        "id": "he-2b5a864640174672eca73ff8",
+        "occurrence_id": "ctx-039#01",
+        "edge_kind": "service_association",
+        "relation_assertions": []
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-039",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "iot_telemetry_service",
+        "attribute": "core_feed",
+        "metric": null,
+        "op": null,
+        "value": "summary only",
+        "unit": null,
+        "source_context_id": "ctx-039",
+        "scope_id": "ctx-039",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-040",
+    "key": "metering_core",
+    "category": "security",
+    "text": "Smart metering traffic is bandwidth-light but must be trustworthy. End-to-end encryption and anomaly detection are more important than aggressive low-latency treatment.",
+    "concepts": [
+      "anomaly_detection",
+      "end_to_end_encryption",
+      "smart_metering_service"
+    ],
+    "constraints": [
+      "smart_metering_service.latency_priority=not aggressive"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "anomaly_detection",
+          "end_to_end_encryption",
+          "smart_metering_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-77b4cb6615a551629796b3eb",
+        "occurrence_id": "ctx-040#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-040",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "smart_metering_service",
+        "attribute": "latency_priority",
+        "metric": null,
+        "op": null,
+        "value": "not aggressive",
+        "unit": null,
+        "source_context_id": "ctx-040",
+        "scope_id": "ctx-040",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-041",
+    "key": "metering_rate",
+    "category": "security",
+    "text": "A rate-limiting policy on the ingestion edge prevents compromised meters from overwhelming the head-end system.",
+    "concepts": [
+      "edge_site",
+      "rate_limiting",
+      "smart_metering_service"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "edge_site",
+          "rate_limiting",
+          "smart_metering_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-4c79f7b8b61b140a5e211ff2",
+        "occurrence_id": "ctx-041#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-041",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-042",
+    "key": "metering_segment",
+    "category": "security",
+    "text": "Meters should be isolated from enterprise user subnets by micro-segmentation and should send data through the secure gateway rather than directly to business application servers.",
+    "concepts": [
+      "micro_segmentation",
+      "secure_gateway",
+      "security_isolation",
+      "smart_metering_service"
+    ],
+    "constraints": [
+      "smart_metering_service.enterprise_separation=true"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "micro_segmentation",
+          "secure_gateway",
+          "security_isolation",
+          "smart_metering_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-8274a15ae2dfa9bc07294853",
+        "occurrence_id": "ctx-042#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-042",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "smart_metering_service",
+        "attribute": "enterprise_separation",
+        "metric": null,
+        "op": null,
+        "value": "true",
+        "unit": null,
+        "source_context_id": "ctx-042",
+        "scope_id": "ctx-042",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-043",
+    "key": "metering_ids",
+    "category": "security",
+    "text": "When meters report through a shared access network, the IDS service should inspect for scanning or replay behavior.",
+    "concepts": [
+      "anomaly_detection",
+      "ids_service",
+      "smart_metering_service"
+    ],
+    "constraints": [
+      "smart_metering_service.scanning_replay_inspection=required"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "anomaly_detection",
+          "ids_service",
+          "smart_metering_service"
+        ],
+        "is_auxiliary": false,
+        "id": "he-643135fdb8ee86f42dde7306",
+        "occurrence_id": "ctx-043#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "synthetic_intent_network_knowledge",
+    "source_group_id": "legacy-synthetic:ctx-043",
+    "source_document": "legacy author-constructed corpus",
+    "source_section": null,
+    "source_url": null,
+    "annotation_status": "legacy_candidate_independent_review_pending",
+    "knowledge_origin": "constructed_experiment_policy",
+    "constraints_structured": [
+      {
+        "service": "smart_metering_service",
+        "attribute": "scanning_replay_inspection",
+        "metric": null,
+        "op": null,
+        "value": "required",
+        "unit": null,
+        "source_context_id": "ctx-043",
+        "scope_id": "ctx-043",
+        "evidence_kind": "candidate_analysis_of_experiment_policy"
+      }
+    ]
+  },
+  {
+    "id": "ctx-044",
+    "key": "rfc9315_context_044",
+    "category": "intent_translation",
+    "text": "In an intent-based networking system, an intent declares the goals and outcomes that the network should deliver. The system determines how to implement them.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "3.1",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html#section-3.1",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-045",
+    "key": "rfc9315_context_045",
+    "category": "qos_assurance",
+    "text": "An intent may combine a desired network outcome with constraints that express acceptable trade-offs among service objectives.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "intent examples and constraints",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-046",
+    "key": "rfc9315_context_046",
+    "category": "resilience",
+    "text": "Path protection can be expressed as a desired service outcome without prescribing the device-level configuration used to provide it.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "intent examples",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-047",
+    "key": "rfc9315_context_047",
+    "category": "resilience",
+    "text": "An intent can be created, modified, and later withdrawn; changes therefore need to remain associated with the service they govern.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "intent lifecycle",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-048",
+    "key": "rfc9315_context_048",
+    "category": "telemetry",
+    "text": "Intent compliance assessment compares monitored network behavior with the expected behavior recorded for the intent. This comparison can also assess whether fulfillment actions worked as intended.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "5.2.2",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html#section-5.2.2",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-049",
+    "key": "rfc9315_context_049",
+    "category": "telemetry",
+    "text": "In a closed control loop, observations are analyzed for compliance and discrepancies can lead the system to adjust network operations.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9315",
+    "source_document": "Intent-Based Networking - Concepts and Definitions",
+    "source_section": "closed-loop intent control",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9315.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-050",
+    "key": "rfc7665_context_050",
+    "category": "service_chaining",
+    "text": "In service function chaining, initial classification happens at the domain ingress. The classification function uses policy criteria to direct matching traffic onto a service function path, where it traverses the required functions.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC7665",
+    "source_document": "Service Function Chaining (SFC) Architecture",
+    "source_section": "4.7",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7665.html#section-4.7",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-051",
+    "key": "rfc7665_context_051",
+    "category": "service_chaining",
+    "text": "A service function path represents an ordered sequence of service functions that traffic traverses under the applicable policy.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC7665",
+    "source_document": "Service Function Chaining (SFC) Architecture",
+    "source_section": "service function path",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7665.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-052",
+    "key": "rfc7665_context_052",
+    "category": "service_chaining",
+    "text": "A service function forwarder uses information in the service chaining encapsulation to send traffic to its attached service functions. It also handles traffic returning from those functions.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC7665",
+    "source_document": "Service Function Chaining (SFC) Architecture",
+    "source_section": "4.3",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7665.html#section-4.3",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-053",
+    "key": "rfc7665_context_053",
+    "category": "security",
+    "text": "Service function chaining can place network functions such as firewalls and intrusion detection in the traffic path selected for a service.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC7665",
+    "source_document": "Service Function Chaining (SFC) Architecture",
+    "source_section": "service function chaining policy",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7665.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-054",
+    "key": "rfc7665_context_054",
+    "category": "service_chaining",
+    "text": "The SFC architecture separates service-function selection from the underlay forwarding used to carry packets between service functions.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC7665",
+    "source_document": "Service Function Chaining (SFC) Architecture",
+    "source_section": "SFC metadata and forwarding",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7665.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-055",
+    "key": "rfc8655_context_055",
+    "category": "qos_assurance",
+    "text": "Deterministic Networking (DetNet) supports delivery with a bound on end-to-end latency and a very low packet-loss rate within a controlled administrative environment.",
+    "concepts": [
+      "detnet_flow_service",
+      "end_to_end_latency",
+      "packet_loss_ratio"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "detnet_flow_service",
+          "end_to_end_latency",
+          "packet_loss_ratio"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "detnet_flow_service",
+            "target": "end_to_end_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "detnet_flow_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "is_auxiliary": false,
+        "id": "he-1d6f9b9768cf67bbbbd41914",
+        "occurrence_id": "ctx-055#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8655",
+    "source_document": "Deterministic Networking Architecture",
+    "source_section": "1",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8655.html#section-1",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-056",
+    "key": "rfc8655_context_056",
+    "category": "resource_management",
+    "text": "DetNet mechanisms account for path and resource constraints when providing deterministic service across a network.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8655",
+    "source_document": "Deterministic Networking Architecture",
+    "source_section": "DetNet resource allocation",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8655.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-057",
+    "key": "rfc8655_context_057",
+    "category": "resilience",
+    "text": "DetNet can protect delivery by replicating packets over multiple paths. A packet elimination function uses sequencing information and receipt history to discard duplicates.",
+    "concepts": [
+      "detnet_flow_service",
+      "packet_duplication",
+      "packet_elimination"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "detnet_flow_service",
+          "packet_duplication",
+          "packet_elimination"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-89ffffc93b6cae5353f01ce4",
+        "occurrence_id": "ctx-057#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8655",
+    "source_document": "Deterministic Networking Architecture",
+    "source_section": "3.2.2.2",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8655.html#section-3.2.2.2",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-058",
+    "key": "rfc8655_context_058",
+    "category": "resource_management",
+    "text": "Resource allocation and flow admission need to account for existing reservations so that deterministic traffic remains supportable.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8655",
+    "source_document": "Deterministic Networking Architecture",
+    "source_section": "DetNet flow management",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8655.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-059",
+    "key": "rfc8655_context_059",
+    "category": "qos_assurance",
+    "text": "A deterministic service can span multiple network segments, with forwarding and resource mechanisms applied along the end-to-end path.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8655",
+    "source_document": "Deterministic Networking Architecture",
+    "source_section": "DetNet architecture",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8655.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-060",
+    "key": "rfc9256_context_060",
+    "category": "traffic_engineering",
+    "text": "A Segment Routing (SR) Policy is identified across the domain by its headend, color and endpoint. At a fixed headend the color and endpoint identify the policy.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "2.1",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html#section-2.1",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-061",
+    "key": "rfc9256_context_061",
+    "category": "traffic_engineering",
+    "text": "The color of an SR Policy can represent an operator objective, such as a low-latency service treatment, for selecting a policy.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "SR Policy color",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-062",
+    "key": "rfc9256_context_062",
+    "category": "traffic_engineering",
+    "text": "An SR Policy can contain candidate paths with explicit or dynamic segment lists and associated preference and validity information.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "candidate paths",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-063",
+    "key": "rfc9256_context_063",
+    "category": "resilience",
+    "text": "SR Policy selects its active candidate path based on validity and preference. If the active candidate becomes invalid, selection runs again and can choose the highest-preference valid alternative.",
+    "concepts": [
+      "sr_active_candidate_invalid",
+      "sr_candidate_path_selection",
+      "sr_policy"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "sr_active_candidate_invalid",
+          "sr_candidate_path_selection",
+          "sr_policy"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "sr_active_candidate_invalid",
+            "target": "sr_candidate_path_selection"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "state": "sr_active_candidate_invalid",
+          "actions": [
+            "sr_candidate_path_selection"
+          ],
+          "guard": "The active candidate becomes invalid.",
+          "response": "Re-run selection; choose a highest-preference valid candidate using RFC 9256 tie breaks if one is available.",
+          "scope_id": "RFC9256-section-2.9",
+          "modality": "protocol_rule",
+          "source_context_id": "ctx-063"
+        },
+        "id": "he-1467a3904a69639b1d0ca42b",
+        "occurrence_id": "ctx-063#01",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "2.9",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html#section-2.9",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-064",
+    "key": "rfc9256_context_064",
+    "category": "resilience",
+    "text": "A topology change can affect path validity, so path selection and policy state need to be reevaluated after relevant network changes.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "policy revalidation",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-065",
+    "key": "rfc9256_context_065",
+    "category": "traffic_engineering",
+    "text": "An SR Policy can have an active candidate path that is used to steer traffic toward the policy endpoint.",
+    "concepts": [
+      "path_active",
+      "sr_policy",
+      "traffic_steering"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "path_active",
+          "sr_policy",
+          "traffic_steering"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [],
+        "id": "he-445b778edcd9d94cf6c23496",
+        "occurrence_id": "ctx-065#01",
+        "edge_kind": "state_action_resource"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9256",
+    "source_document": "Segment Routing Policy Architecture",
+    "source_section": "active policy path",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9256.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": [],
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "ctx-066",
+    "key": "rfc9232_context_066",
+    "category": "telemetry",
+    "text": "Network telemetry can include measurements, statistics, event records, logs, configuration, and snapshots of operational state.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9232",
+    "source_document": "Network Telemetry Framework",
+    "source_section": "telemetry data coverage",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9232.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-067",
+    "key": "rfc9232_context_067",
+    "category": "observability",
+    "text": "Operational visibility may require combining telemetry from forwarding, control, and management planes rather than relying on one source.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9232",
+    "source_document": "Network Telemetry Framework",
+    "source_section": "telemetry sources",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9232.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-068",
+    "key": "rfc9232_context_068",
+    "category": "observability",
+    "text": "In the network telemetry framework, a subscription pushes data to its registered consumer after setup until expiry. A query pulls one-off feedback when a client requests it.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9232",
+    "source_document": "Network Telemetry Framework",
+    "source_section": "3.3",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9232.html#section-3.3",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-069",
+    "key": "rfc9232_context_069",
+    "category": "observability",
+    "text": "Telemetry consumers can analyze collected observations to support monitoring, service assurance, security, or automated operations.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9232",
+    "source_document": "Network Telemetry Framework",
+    "source_section": "telemetry processing",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9232.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-070",
+    "key": "rfc9232_context_070",
+    "category": "observability",
+    "text": "A telemetry system may adapt what it collects as operational visibility needs change, while balancing coverage and resource cost.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9232",
+    "source_document": "Network Telemetry Framework",
+    "source_section": "telemetry evolution",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9232.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-071",
+    "key": "rfc9197_context_071",
+    "category": "observability",
+    "text": "IOAM records data in packets as they traverse a network so that information about the path can be collected at the destination.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9197",
+    "source_document": "Data Fields for In Situ Operations, Administration, and Maintenance (IOAM)",
+    "source_section": "IOAM trace data",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9197.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-072",
+    "key": "rfc9197_context_072",
+    "category": "observability",
+    "text": "IOAM trace options can carry per-node information, allowing a collector to inspect conditions observed along a packet path.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9197",
+    "source_document": "Data Fields for In Situ Operations, Administration, and Maintenance (IOAM)",
+    "source_section": "IOAM node data",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9197.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-073",
+    "key": "rfc9197_context_073",
+    "category": "observability",
+    "text": "The IOAM Queue Depth field reports how many memory buffers are currently occupied by the queue of the egress interface from which the packet is forwarded.",
+    "concepts": [
+      "egress_interface_queue",
+      "ioam_queue_depth",
+      "ioam_trace_record"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "egress_interface_queue",
+          "ioam_queue_depth",
+          "ioam_trace_record"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-453f02feeae0086128f27b43",
+        "occurrence_id": "ctx-073#01",
+        "edge_kind": "general_fact"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC9197",
+    "source_document": "Data Fields for In Situ Operations, Administration, and Maintenance (IOAM)",
+    "source_section": "4.4.2.7",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9197.html#section-4.4.2.7",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-074",
+    "key": "rfc5880_context_074",
+    "category": "failure_detection",
+    "text": "BFD maintains a session state that indicates whether the monitored forwarding path is considered usable by the participating systems.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC5880",
+    "source_document": "Bidirectional Forwarding Detection (BFD)",
+    "source_section": "BFD session state",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc5880.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-075",
+    "key": "rfc5880_context_075",
+    "category": "failure_detection",
+    "text": "BFD control packets and negotiated detection intervals allow a system to detect when a peer or forwarding path is no longer reachable.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC5880",
+    "source_document": "Bidirectional Forwarding Detection (BFD)",
+    "source_section": "BFD failure detection",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc5880.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-076",
+    "key": "rfc5880_context_076",
+    "category": "failure_detection",
+    "text": "In BFD asynchronous operation, a local session in Init or Up becomes Down when its Detection Time passes without an accepted control packet from the peer. The timeout determines BFD session state.",
+    "concepts": [
+      "bfd_control_timeout",
+      "bfd_detection_time",
+      "bfd_session_down",
+      "set_bfd_session_down"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "bfd_control_timeout",
+          "bfd_detection_time",
+          "bfd_session_down",
+          "set_bfd_session_down"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "bfd_control_timeout",
+            "target": "set_bfd_session_down"
+          },
+          {
+            "relation": "affectsState",
+            "source": "set_bfd_session_down",
+            "target": "bfd_session_down"
+          }
+        ],
+        "is_auxiliary": false,
+        "rule": {
+          "state": "bfd_control_timeout",
+          "actions": [
+            "set_bfd_session_down"
+          ],
+          "guard": "Demand mode is inactive, the session is locally Init or Up, and no accepted remote BFD Control packet arrives within Detection Time.",
+          "response": "Set the local BFD session state to Down.",
+          "scope_id": "RFC5880-section-6.8.4",
+          "modality": "protocol_rule",
+          "source_context_id": "ctx-076"
+        },
+        "id": "he-d86ca95bcf44a9a31900ff71",
+        "occurrence_id": "ctx-076#01",
+        "edge_kind": "general_fact"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC5880",
+    "source_document": "Bidirectional Forwarding Detection (BFD)",
+    "source_section": "6.8.4",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc5880.html#section-6.8.4",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-077",
+    "key": "rfc5880_context_077",
+    "category": "failure_detection",
+    "text": "A client protocol can use BFD session failure as a prompt to update forwarding or protection behavior for affected traffic.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC5880",
+    "source_document": "Bidirectional Forwarding Detection (BFD)",
+    "source_section": "BFD use by clients",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc5880.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-078",
+    "key": "rfc8570_context_078",
+    "category": "telemetry",
+    "text": "Traffic engineering extensions can advertise a link delay metric for path computation and constraint-aware routing decisions.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8570",
+    "source_document": "IS-IS Traffic Engineering (TE) Metric Extensions",
+    "source_section": "TE link delay",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8570.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-079",
+    "key": "rfc8570_context_079",
+    "category": "telemetry",
+    "text": "Delay variation is a distinct traffic engineering metric that can be considered when selecting paths for delay-sensitive services.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8570",
+    "source_document": "IS-IS Traffic Engineering (TE) Metric Extensions",
+    "source_section": "TE delay variation",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8570.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-080",
+    "key": "rfc8570_context_080",
+    "category": "telemetry",
+    "text": "Traffic engineering metric extensions can advertise packet loss information that can inform a path's suitability for a service objective.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8570",
+    "source_document": "IS-IS Traffic Engineering (TE) Metric Extensions",
+    "source_section": "TE packet loss",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8570.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-081",
+    "key": "rfc8570_context_081",
+    "category": "resource_management",
+    "text": "IS-IS TE advertises distinct unidirectional residual, available, and utilized bandwidth fields for a link or forwarding adjacency.",
+    "concepts": [
+      "available_bandwidth",
+      "isis_te_link",
+      "residual_bandwidth",
+      "utilized_bandwidth"
+    ],
+    "constraints": [],
+    "hyperedges": [
+      {
+        "members": [
+          "available_bandwidth",
+          "isis_te_link",
+          "residual_bandwidth",
+          "utilized_bandwidth"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-76514bd953f95dc05d1c2c9c",
+        "occurrence_id": "ctx-081#01",
+        "edge_kind": "general_fact"
+      }
+    ],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8570",
+    "source_document": "IS-IS Traffic Engineering (TE) Metric Extensions",
+    "source_section": "4.5-4.7",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8570.html#section-4.5",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-082",
+    "key": "rfc8570_context_082",
+    "category": "resource_management",
+    "text": "Advertised link metrics provide inputs to traffic engineering decisions, while the metric definitions determine what each value represents.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8570",
+    "source_document": "IS-IS Traffic Engineering (TE) Metric Extensions",
+    "source_section": "TE metric advertisement",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8570.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-083",
+    "key": "rfc8969_context_083",
+    "category": "service_management",
+    "text": "A service management framework connects customer-facing service models with network resources used to fulfill the service.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8969",
+    "source_document": "A Framework for Automating Service and Network Management with YANG",
+    "source_section": "service fulfillment",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8969.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-084",
+    "key": "rfc8969_context_084",
+    "category": "service_management",
+    "text": "Service assurance uses operational information to assess whether a delivered service continues to meet its objectives.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8969",
+    "source_document": "A Framework for Automating Service and Network Management with YANG",
+    "source_section": "service assurance",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8969.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-085",
+    "key": "rfc8969_context_085",
+    "category": "service_management",
+    "text": "Correlating configuration data with telemetry helps management processes relate intended service behavior to observed operation.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8969",
+    "source_document": "A Framework for Automating Service and Network Management with YANG",
+    "source_section": "configuration and telemetry correlation",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8969.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-086",
+    "key": "rfc8969_context_086",
+    "category": "service_management",
+    "text": "Service and network management automation covers operational tasks across fulfillment and assurance rather than only initial provisioning.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8969",
+    "source_document": "A Framework for Automating Service and Network Management with YANG",
+    "source_section": "automation lifecycle",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8969.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-087",
+    "key": "rfc8969_context_087",
+    "category": "service_management",
+    "text": "Management models can represent both service-level information and the network resources and operational states associated with delivery.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8969",
+    "source_document": "A Framework for Automating Service and Network Management with YANG",
+    "source_section": "resource and service state",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8969.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-088",
+    "key": "rfc8309_context_088",
+    "category": "service_management",
+    "text": "A service model describes a service at an abstraction suitable for customers or other systems, without requiring device-level configuration details.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8309",
+    "source_document": "Service Models Explained",
+    "source_section": "Section 1: Introduction / Section 2: Terms and Concepts",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8309.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-089",
+    "key": "rfc8309_context_089",
+    "category": "service_management",
+    "text": "A customer service model describes the customer-facing service. The operator uses a service delivery model to engineer delivery, so the customer model does not directly configure devices.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8309",
+    "source_document": "Service Models Explained",
+    "source_section": "2",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8309.html#section-2",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "ctx-090",
+    "key": "rfc8309_context_090",
+    "category": "service_management",
+    "text": "A customer-facing service request can be mapped by the operator or its software into network configuration and operational parameters.",
+    "concepts": [],
+    "constraints": [],
+    "hyperedges": [],
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC8309",
+    "source_document": "Service Models Explained",
+    "source_section": "Section 3: Using Service Models / Section 4: Service Models in an SDN Context",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8309.html",
+    "annotation_status": "rfc_text_pending_source_review_no_active_graph_annotation",
+    "annotation_basis": "Paraphrase drafted from the cited public RFC; any included ontology annotations are candidates, not independently adjudicated gold.",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "constraints_structured": []
+  },
+  {
+    "id": "qosctx-001",
+    "category": "application_qos_reference",
+    "text": "Application QoS reference table, data transfer profile. Use this profile when the intent selects it. Its requirements are bandwidth > 1 Mbps; latency < 2 s; packet loss ratio < 5 %.",
+    "concepts": [
+      "data_transfer_service",
+      "packet_loss_ratio",
+      "qos_profile_bandwidth",
+      "qos_profile_latency"
+    ],
+    "hyperedges": [
+      {
+        "id": "he-d7dff9da9d52afc645d47175",
+        "members": [
+          "data_transfer_service",
+          "packet_loss_ratio",
+          "qos_profile_bandwidth",
+          "qos_profile_latency"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "data_transfer_service",
+            "target": "qos_profile_bandwidth"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "data_transfer_service",
+            "target": "qos_profile_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "data_transfer_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "qos_facts": [
+          {
+            "service": "data_transfer_service",
+            "attribute": "bandwidth",
+            "metric": "qos_profile_bandwidth",
+            "op": ">",
+            "value": 1,
+            "unit": "Mbps"
+          },
+          {
+            "service": "data_transfer_service",
+            "attribute": "latency",
+            "metric": "qos_profile_latency",
+            "op": "<",
+            "value": 2,
+            "unit": "s"
+          },
+          {
+            "service": "data_transfer_service",
+            "attribute": "packet_loss_ratio",
+            "metric": "packet_loss_ratio",
+            "op": "<",
+            "value": 5,
+            "unit": "%"
+          }
+        ],
+        "occurrence_id": "qosctx-001#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "constraints": [
+      "data_transfer_service.bandwidth>1Mbps",
+      "data_transfer_service.latency<2s",
+      "data_transfer_service.packet_loss_ratio<5%"
+    ],
+    "source_type": "user_supplied_table_screenshot_transcription",
+    "source_document": "基于大模型的意图驱动网络路由",
+    "source_group_id": "xidian_qos_reference_table_5_1",
+    "source_section": "Table 5.1, user-provided image",
+    "source_url": null,
+    "source_metadata": {
+      "source_type": "user_supplied_table_screenshot_transcription",
+      "reported_title": "基于大模型的意图驱动网络路由",
+      "reported_institution": "西安电子科技大学",
+      "reported_cohort_note": "据用户提供，该论文作者为西安电子科技大学2022级毕业生；此处不将2022误记为论文发表年份。",
+      "author": null,
+      "publication_or_defense_year": null,
+      "page": null,
+      "url_or_repository_id": null,
+      "bibliographic_citation": null,
+      "citation_status": "partially_identified_exact_reference_pending",
+      "annotation_status": "candidate_needs_domain_review",
+      "scope_note": "Treat as a literature-reported application QoS profile, not a network standard, until provenance and scope are verified."
+    },
+    "source_excerpt_zh": "数据传输：带宽 >1 Mbps；时延 <2 秒；丢包率 <5%。",
+    "annotation_status": "candidate_citation_and_domain_review_pending",
+    "knowledge_origin": "application_qos_reference_table",
+    "constraints_structured": [
+      {
+        "service": "data_transfer_service",
+        "attribute": "bandwidth",
+        "metric": "qos_profile_bandwidth",
+        "op": ">",
+        "value": "1",
+        "unit": "Mbps",
+        "source_context_id": "qosctx-001",
+        "scope_id": "qosctx-001",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "data_transfer_service",
+        "attribute": "latency",
+        "metric": "qos_profile_latency",
+        "op": "<",
+        "value": "2",
+        "unit": "s",
+        "source_context_id": "qosctx-001",
+        "scope_id": "qosctx-001",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "data_transfer_service",
+        "attribute": "packet_loss_ratio",
+        "metric": "packet_loss_ratio",
+        "op": "<",
+        "value": "5",
+        "unit": "%",
+        "source_context_id": "qosctx-001",
+        "scope_id": "qosctx-001",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      }
+    ]
+  },
+  {
+    "id": "qosctx-002",
+    "category": "application_qos_reference",
+    "text": "Application QoS reference table, voice call profile. Use this profile when the intent selects it. Its requirements are bandwidth > 100 kbps; latency < 200 ms; packet loss ratio < 5 %.",
+    "concepts": [
+      "packet_loss_ratio",
+      "qos_profile_bandwidth",
+      "qos_profile_latency",
+      "voice_communication_service"
+    ],
+    "hyperedges": [
+      {
+        "id": "he-cdaa2524ee0c826ff2bc6106",
+        "members": [
+          "packet_loss_ratio",
+          "qos_profile_bandwidth",
+          "qos_profile_latency",
+          "voice_communication_service"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "voice_communication_service",
+            "target": "qos_profile_bandwidth"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "voice_communication_service",
+            "target": "qos_profile_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "voice_communication_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "qos_facts": [
+          {
+            "service": "voice_communication_service",
+            "attribute": "bandwidth",
+            "metric": "qos_profile_bandwidth",
+            "op": ">",
+            "value": 100,
+            "unit": "kbps"
+          },
+          {
+            "service": "voice_communication_service",
+            "attribute": "latency",
+            "metric": "qos_profile_latency",
+            "op": "<",
+            "value": 200,
+            "unit": "ms"
+          },
+          {
+            "service": "voice_communication_service",
+            "attribute": "packet_loss_ratio",
+            "metric": "packet_loss_ratio",
+            "op": "<",
+            "value": 5,
+            "unit": "%"
+          }
+        ],
+        "occurrence_id": "qosctx-002#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "constraints": [
+      "voice_communication_service.bandwidth>100kbps",
+      "voice_communication_service.latency<200ms",
+      "voice_communication_service.packet_loss_ratio<5%"
+    ],
+    "source_type": "user_supplied_table_screenshot_transcription",
+    "source_document": "基于大模型的意图驱动网络路由",
+    "source_group_id": "xidian_qos_reference_table_5_1",
+    "source_section": "Table 5.1, user-provided image",
+    "source_url": null,
+    "source_metadata": {
+      "source_type": "user_supplied_table_screenshot_transcription",
+      "reported_title": "基于大模型的意图驱动网络路由",
+      "reported_institution": "西安电子科技大学",
+      "reported_cohort_note": "据用户提供，该论文作者为西安电子科技大学2022级毕业生；此处不将2022误记为论文发表年份。",
+      "author": null,
+      "publication_or_defense_year": null,
+      "page": null,
+      "url_or_repository_id": null,
+      "bibliographic_citation": null,
+      "citation_status": "partially_identified_exact_reference_pending",
+      "annotation_status": "candidate_needs_domain_review",
+      "scope_note": "Treat as a literature-reported application QoS profile, not a network standard, until provenance and scope are verified."
+    },
+    "source_excerpt_zh": "语音通话：带宽 >100 kbps；时延 <200 毫秒；丢包率 <5%。",
+    "annotation_status": "candidate_citation_and_domain_review_pending",
+    "knowledge_origin": "application_qos_reference_table",
+    "constraints_structured": [
+      {
+        "service": "voice_communication_service",
+        "attribute": "bandwidth",
+        "metric": "qos_profile_bandwidth",
+        "op": ">",
+        "value": "100",
+        "unit": "kbps",
+        "source_context_id": "qosctx-002",
+        "scope_id": "qosctx-002",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "voice_communication_service",
+        "attribute": "latency",
+        "metric": "qos_profile_latency",
+        "op": "<",
+        "value": "200",
+        "unit": "ms",
+        "source_context_id": "qosctx-002",
+        "scope_id": "qosctx-002",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "voice_communication_service",
+        "attribute": "packet_loss_ratio",
+        "metric": "packet_loss_ratio",
+        "op": "<",
+        "value": "5",
+        "unit": "%",
+        "source_context_id": "qosctx-002",
+        "scope_id": "qosctx-002",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      }
+    ]
+  },
+  {
+    "id": "qosctx-003",
+    "category": "application_qos_reference",
+    "text": "Application QoS reference table, video call profile. Use this profile when the intent selects it. Its requirements are bandwidth > 5 Mbps; latency < 100 ms; packet loss ratio < 2 %.",
+    "concepts": [
+      "packet_loss_ratio",
+      "qos_profile_bandwidth",
+      "qos_profile_latency",
+      "video_communication_service"
+    ],
+    "hyperedges": [
+      {
+        "id": "he-d54531ee0ba5a08ffe275ffb",
+        "members": [
+          "packet_loss_ratio",
+          "qos_profile_bandwidth",
+          "qos_profile_latency",
+          "video_communication_service"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "video_communication_service",
+            "target": "qos_profile_bandwidth"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "video_communication_service",
+            "target": "qos_profile_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "video_communication_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "qos_facts": [
+          {
+            "service": "video_communication_service",
+            "attribute": "bandwidth",
+            "metric": "qos_profile_bandwidth",
+            "op": ">",
+            "value": 5,
+            "unit": "Mbps"
+          },
+          {
+            "service": "video_communication_service",
+            "attribute": "latency",
+            "metric": "qos_profile_latency",
+            "op": "<",
+            "value": 100,
+            "unit": "ms"
+          },
+          {
+            "service": "video_communication_service",
+            "attribute": "packet_loss_ratio",
+            "metric": "packet_loss_ratio",
+            "op": "<",
+            "value": 2,
+            "unit": "%"
+          }
+        ],
+        "occurrence_id": "qosctx-003#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "constraints": [
+      "video_communication_service.bandwidth>5Mbps",
+      "video_communication_service.latency<100ms",
+      "video_communication_service.packet_loss_ratio<2%"
+    ],
+    "source_type": "user_supplied_table_screenshot_transcription",
+    "source_document": "基于大模型的意图驱动网络路由",
+    "source_group_id": "xidian_qos_reference_table_5_1",
+    "source_section": "Table 5.1, user-provided image",
+    "source_url": null,
+    "source_metadata": {
+      "source_type": "user_supplied_table_screenshot_transcription",
+      "reported_title": "基于大模型的意图驱动网络路由",
+      "reported_institution": "西安电子科技大学",
+      "reported_cohort_note": "据用户提供，该论文作者为西安电子科技大学2022级毕业生；此处不将2022误记为论文发表年份。",
+      "author": null,
+      "publication_or_defense_year": null,
+      "page": null,
+      "url_or_repository_id": null,
+      "bibliographic_citation": null,
+      "citation_status": "partially_identified_exact_reference_pending",
+      "annotation_status": "candidate_needs_domain_review",
+      "scope_note": "Treat as a literature-reported application QoS profile, not a network standard, until provenance and scope are verified."
+    },
+    "source_excerpt_zh": "视频通话：带宽 >5 Mbps；时延 <100 毫秒；丢包率 <2%。",
+    "annotation_status": "candidate_citation_and_domain_review_pending",
+    "knowledge_origin": "application_qos_reference_table",
+    "constraints_structured": [
+      {
+        "service": "video_communication_service",
+        "attribute": "bandwidth",
+        "metric": "qos_profile_bandwidth",
+        "op": ">",
+        "value": "5",
+        "unit": "Mbps",
+        "source_context_id": "qosctx-003",
+        "scope_id": "qosctx-003",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "video_communication_service",
+        "attribute": "latency",
+        "metric": "qos_profile_latency",
+        "op": "<",
+        "value": "100",
+        "unit": "ms",
+        "source_context_id": "qosctx-003",
+        "scope_id": "qosctx-003",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "video_communication_service",
+        "attribute": "packet_loss_ratio",
+        "metric": "packet_loss_ratio",
+        "op": "<",
+        "value": "2",
+        "unit": "%",
+        "source_context_id": "qosctx-003",
+        "scope_id": "qosctx-003",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      }
+    ]
+  },
+  {
+    "id": "qosctx-004",
+    "category": "application_qos_reference",
+    "text": "Application QoS reference table, emergency assurance profile. Use this profile when the intent selects it. Its requirements are bandwidth > 15 Mbps; latency < 100 ms; packet loss ratio < 1 %.",
+    "concepts": [
+      "emergency_assurance_service",
+      "packet_loss_ratio",
+      "qos_profile_bandwidth",
+      "qos_profile_latency"
+    ],
+    "hyperedges": [
+      {
+        "id": "he-b5515ae41dd0106eaea4439d",
+        "members": [
+          "emergency_assurance_service",
+          "packet_loss_ratio",
+          "qos_profile_bandwidth",
+          "qos_profile_latency"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "emergency_assurance_service",
+            "target": "qos_profile_bandwidth"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "emergency_assurance_service",
+            "target": "qos_profile_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "emergency_assurance_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "qos_facts": [
+          {
+            "service": "emergency_assurance_service",
+            "attribute": "bandwidth",
+            "metric": "qos_profile_bandwidth",
+            "op": ">",
+            "value": 15,
+            "unit": "Mbps"
+          },
+          {
+            "service": "emergency_assurance_service",
+            "attribute": "latency",
+            "metric": "qos_profile_latency",
+            "op": "<",
+            "value": 100,
+            "unit": "ms"
+          },
+          {
+            "service": "emergency_assurance_service",
+            "attribute": "packet_loss_ratio",
+            "metric": "packet_loss_ratio",
+            "op": "<",
+            "value": 1,
+            "unit": "%"
+          }
+        ],
+        "occurrence_id": "qosctx-004#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "constraints": [
+      "emergency_assurance_service.bandwidth>15Mbps",
+      "emergency_assurance_service.latency<100ms",
+      "emergency_assurance_service.packet_loss_ratio<1%"
+    ],
+    "source_type": "user_supplied_table_screenshot_transcription",
+    "source_document": "基于大模型的意图驱动网络路由",
+    "source_group_id": "xidian_qos_reference_table_5_1",
+    "source_section": "Table 5.1, user-provided image",
+    "source_url": null,
+    "source_metadata": {
+      "source_type": "user_supplied_table_screenshot_transcription",
+      "reported_title": "基于大模型的意图驱动网络路由",
+      "reported_institution": "西安电子科技大学",
+      "reported_cohort_note": "据用户提供，该论文作者为西安电子科技大学2022级毕业生；此处不将2022误记为论文发表年份。",
+      "author": null,
+      "publication_or_defense_year": null,
+      "page": null,
+      "url_or_repository_id": null,
+      "bibliographic_citation": null,
+      "citation_status": "partially_identified_exact_reference_pending",
+      "annotation_status": "candidate_needs_domain_review",
+      "scope_note": "Treat as a literature-reported application QoS profile, not a network standard, until provenance and scope are verified."
+    },
+    "source_excerpt_zh": "应急保障：带宽 >15 Mbps；时延 <100 毫秒；丢包率 <1%。",
+    "annotation_status": "candidate_citation_and_domain_review_pending",
+    "knowledge_origin": "application_qos_reference_table",
+    "constraints_structured": [
+      {
+        "service": "emergency_assurance_service",
+        "attribute": "bandwidth",
+        "metric": "qos_profile_bandwidth",
+        "op": ">",
+        "value": "15",
+        "unit": "Mbps",
+        "source_context_id": "qosctx-004",
+        "scope_id": "qosctx-004",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "emergency_assurance_service",
+        "attribute": "latency",
+        "metric": "qos_profile_latency",
+        "op": "<",
+        "value": "100",
+        "unit": "ms",
+        "source_context_id": "qosctx-004",
+        "scope_id": "qosctx-004",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "emergency_assurance_service",
+        "attribute": "packet_loss_ratio",
+        "metric": "packet_loss_ratio",
+        "op": "<",
+        "value": "1",
+        "unit": "%",
+        "source_context_id": "qosctx-004",
+        "scope_id": "qosctx-004",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      }
+    ]
+  },
+  {
+    "id": "qosctx-005",
+    "category": "application_qos_reference",
+    "text": "Application QoS reference table, live broadcast profile. Use this profile when the intent selects it. Its requirements are bandwidth > 30 Mbps; latency < 1 s; packet loss ratio < 1 %.",
+    "concepts": [
+      "live_broadcast_service",
+      "packet_loss_ratio",
+      "qos_profile_bandwidth",
+      "qos_profile_latency"
+    ],
+    "hyperedges": [
+      {
+        "id": "he-dc7bbd9f8f4ba6614baec350",
+        "members": [
+          "live_broadcast_service",
+          "packet_loss_ratio",
+          "qos_profile_bandwidth",
+          "qos_profile_latency"
+        ],
+        "is_auxiliary": false,
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "live_broadcast_service",
+            "target": "qos_profile_bandwidth"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "live_broadcast_service",
+            "target": "qos_profile_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "live_broadcast_service",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "qos_facts": [
+          {
+            "service": "live_broadcast_service",
+            "attribute": "bandwidth",
+            "metric": "qos_profile_bandwidth",
+            "op": ">",
+            "value": 30,
+            "unit": "Mbps"
+          },
+          {
+            "service": "live_broadcast_service",
+            "attribute": "latency",
+            "metric": "qos_profile_latency",
+            "op": "<",
+            "value": 1,
+            "unit": "s"
+          },
+          {
+            "service": "live_broadcast_service",
+            "attribute": "packet_loss_ratio",
+            "metric": "packet_loss_ratio",
+            "op": "<",
+            "value": 1,
+            "unit": "%"
+          }
+        ],
+        "occurrence_id": "qosctx-005#01",
+        "edge_kind": "service_association"
+      }
+    ],
+    "constraints": [
+      "live_broadcast_service.bandwidth>30Mbps",
+      "live_broadcast_service.latency<1s",
+      "live_broadcast_service.packet_loss_ratio<1%"
+    ],
+    "source_type": "user_supplied_table_screenshot_transcription",
+    "source_document": "基于大模型的意图驱动网络路由",
+    "source_group_id": "xidian_qos_reference_table_5_1",
+    "source_section": "Table 5.1, user-provided image",
+    "source_url": null,
+    "source_metadata": {
+      "source_type": "user_supplied_table_screenshot_transcription",
+      "reported_title": "基于大模型的意图驱动网络路由",
+      "reported_institution": "西安电子科技大学",
+      "reported_cohort_note": "据用户提供，该论文作者为西安电子科技大学2022级毕业生；此处不将2022误记为论文发表年份。",
+      "author": null,
+      "publication_or_defense_year": null,
+      "page": null,
+      "url_or_repository_id": null,
+      "bibliographic_citation": null,
+      "citation_status": "partially_identified_exact_reference_pending",
+      "annotation_status": "candidate_needs_domain_review",
+      "scope_note": "Treat as a literature-reported application QoS profile, not a network standard, until provenance and scope are verified."
+    },
+    "source_excerpt_zh": "现场转播：带宽 >30 Mbps；时延 <1 秒；丢包率 <1%。",
+    "annotation_status": "candidate_citation_and_domain_review_pending",
+    "knowledge_origin": "application_qos_reference_table",
+    "constraints_structured": [
+      {
+        "service": "live_broadcast_service",
+        "attribute": "bandwidth",
+        "metric": "qos_profile_bandwidth",
+        "op": ">",
+        "value": "30",
+        "unit": "Mbps",
+        "source_context_id": "qosctx-005",
+        "scope_id": "qosctx-005",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "live_broadcast_service",
+        "attribute": "latency",
+        "metric": "qos_profile_latency",
+        "op": "<",
+        "value": "1",
+        "unit": "s",
+        "source_context_id": "qosctx-005",
+        "scope_id": "qosctx-005",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      },
+      {
+        "service": "live_broadcast_service",
+        "attribute": "packet_loss_ratio",
+        "metric": "packet_loss_ratio",
+        "op": "<",
+        "value": "1",
+        "unit": "%",
+        "source_context_id": "qosctx-005",
+        "scope_id": "qosctx-005",
+        "evidence_kind": "table_transcription_bibliography_pending"
+      }
+    ]
+  },
+  {
+    "id": "rfcctx-4594-4-1",
+    "key": "rfcctx-4594-4-1",
+    "text": "The DiffServ Telephony class is recommended for relatively constant-rate, real-time flows that are sensitive to delay, jitter and loss, such as IP telephony. The guidance recommends a priority queue for this class and admission checks against the available forwarding capacity.",
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC4594",
+    "source_document": "Guidelines for DiffServ Service Classes",
+    "source_section": "4.1",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc4594.html#section-4.1",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "concepts": [
+      "admission_control",
+      "delay_variation",
+      "diffserv_telephony_class",
+      "end_to_end_latency",
+      "packet_loss_ratio",
+      "priority_scheduling"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "delay_variation",
+          "diffserv_telephony_class",
+          "end_to_end_latency",
+          "packet_loss_ratio"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "diffserv_telephony_class",
+            "target": "end_to_end_latency"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "diffserv_telephony_class",
+            "target": "delay_variation"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "diffserv_telephony_class",
+            "target": "packet_loss_ratio"
+          }
+        ],
+        "is_auxiliary": false,
+        "edge_kind": "service_association",
+        "factual_scope": {
+          "scope_id": "rfcctx-4594-4-1#objectives",
+          "modality": "recommended_class_mapping",
+          "source_spans": [
+            "The DiffServ Telephony class is recommended for relatively constant-rate, real-time flows that are sensitive to delay, jitter and loss, such as IP telephony."
+          ],
+          "source_context_id": "rfcctx-4594-4-1"
+        },
+        "id": "he-8028e9c9383fe3e53773386c",
+        "occurrence_id": "rfcctx-4594-4-1#01"
+      },
+      {
+        "members": [
+          "admission_control",
+          "diffserv_telephony_class",
+          "priority_scheduling"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "edge_kind": "service_association",
+        "factual_scope": {
+          "scope_id": "rfcctx-4594-4-1#operations",
+          "modality": "recommended",
+          "source_spans": [
+            "The guidance recommends a priority queue for this class and admission checks against the available forwarding capacity."
+          ],
+          "source_context_id": "rfcctx-4594-4-1"
+        },
+        "id": "he-d7a869a71dea578cb1e5c58b",
+        "occurrence_id": "rfcctx-4594-4-1#02"
+      }
+    ],
+    "constraints": [],
+    "constraints_structured": [],
+    "category": "traffic_conditioning",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "reference_status": "Informational",
+    "source_repair_status": "ai_assisted_source_checked_pending_independent_review"
+  },
+  {
+    "id": "rfcctx-2475-2-3-3",
+    "key": "rfcctx-2475-2-3-3",
+    "text": "A DiffServ traffic conditioner measures a stream against a traffic profile. A shaper can delay packets to bring the stream into profile; policing can discard packets to enforce the profile.",
+    "source_type": "rfc_paraphrase",
+    "source_group_id": "RFC2475",
+    "source_document": "An Architecture for Differentiated Services",
+    "source_section": "2.3.3.1-2.3.3.4",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc2475.html#section-2.3.3.1",
+    "knowledge_origin": "rfc_document_paraphrase",
+    "concepts": [
+      "diffserv_meter",
+      "diffserv_traffic_profile",
+      "packet_policing",
+      "queue_shaping"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "diffserv_meter",
+          "diffserv_traffic_profile",
+          "packet_policing",
+          "queue_shaping"
+        ],
+        "relation_assertions": [],
+        "is_auxiliary": false,
+        "id": "he-7ada3d65df797886ebd281c1",
+        "occurrence_id": "rfcctx-2475-2-3-3#01",
+        "edge_kind": "general_fact"
+      }
+    ],
+    "constraints": [],
+    "constraints_structured": [],
+    "category": "traffic_conditioning",
+    "annotation_status": "checked_against_rfc_text_independent_review_pending",
+    "reference_status": "Informational"
+  }
+]

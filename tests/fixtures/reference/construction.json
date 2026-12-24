@@ -1,0 +1,90 @@
+[
+  {
+    "source_id": "demo-path",
+    "concepts": [
+      "amber_path",
+      "lumen_service",
+      "fast_delivery"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "amber_path",
+          "lumen_service",
+          "fast_delivery"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "hasService",
+            "source": "amber_path",
+            "target": "lumen_service"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "source_id": "demo-limits",
+    "concepts": [
+      "lumen_service",
+      "delay",
+      "throughput"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "lumen_service",
+          "delay",
+          "throughput"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "lumen_service",
+            "target": "delay"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "lumen_service",
+            "target": "throughput"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "source_id": "demo-failover",
+    "concepts": [
+      "amber_outage",
+      "drift_service",
+      "pause_drift",
+      "lumen_service",
+      "reroute_lumen",
+      "teal_path"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "amber_outage",
+          "drift_service",
+          "pause_drift",
+          "lumen_service",
+          "reroute_lumen",
+          "teal_path"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "amber_outage",
+            "target": "pause_drift"
+          },
+          {
+            "relation": "triggersAction",
+            "source": "amber_outage",
+            "target": "reroute_lumen"
+          }
+        ]
+      }
+    ]
+  }
+]

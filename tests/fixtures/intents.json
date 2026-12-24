@@ -1,0 +1,14 @@
+[
+  {
+    "id": "demo-easy",
+    "question": "Provide fast delivery for the Lumen stream on the Amber path."
+  },
+  {
+    "id": "demo-medium",
+    "question": "Apply the documented delay and throughput limits to the Lumen stream."
+  },
+  {
+    "id": "demo-hard",
+    "question": "An Amber outage just occurred. Reroute Lumen stream traffic to the Teal path and pause Drift archive traffic."
+  }
+]

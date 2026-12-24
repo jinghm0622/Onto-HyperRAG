@@ -1,0 +1,97 @@
+[
+  {
+    "id": "demo-easy",
+    "question": "Provide fast delivery for the Lumen stream on the Amber path.",
+    "complexity": "easy",
+    "gold_context_ids": [
+      "demo-path"
+    ],
+    "gold_concepts": [
+      "amber_path",
+      "lumen_service",
+      "fast_delivery"
+    ],
+    "intent_frame": {
+      "services": [
+        "lumen_service"
+      ],
+      "constraint_concepts": [
+        "fast_delivery"
+      ],
+      "resources": [
+        "amber_path"
+      ],
+      "constraints": {},
+      "actions": [],
+      "conditions": []
+    }
+  },
+  {
+    "id": "demo-medium",
+    "question": "Apply the documented delay and throughput limits to the Lumen stream.",
+    "complexity": "medium",
+    "gold_context_ids": [
+      "demo-limits"
+    ],
+    "gold_concepts": [
+      "lumen_service",
+      "delay",
+      "throughput"
+    ],
+    "intent_frame": {
+      "services": [
+        "lumen_service"
+      ],
+      "constraint_concepts": [],
+      "resources": [],
+      "constraints": {
+        "lumen_service.delay": {
+          "op": "<",
+          "value": 17,
+          "unit": "ms"
+        },
+        "lumen_service.throughput": {
+          "op": ">=",
+          "value": 8,
+          "unit": "Mbps"
+        }
+      },
+      "actions": [],
+      "conditions": []
+    }
+  },
+  {
+    "id": "demo-hard",
+    "question": "An Amber outage just occurred. Reroute Lumen stream traffic to the Teal path and pause Drift archive traffic.",
+    "complexity": "hard",
+    "gold_context_ids": [
+      "demo-failover"
+    ],
+    "gold_concepts": [
+      "amber_outage",
+      "drift_service",
+      "pause_drift",
+      "lumen_service",
+      "reroute_lumen",
+      "teal_path"
+    ],
+    "intent_frame": {
+      "services": [
+        "lumen_service",
+        "drift_service"
+      ],
+      "constraint_concepts": [],
+      "resources": [
+        "teal_path"
+      ],
+      "constraints": {},
+      "actions": [
+        "pause_drift",
+        "reroute_lumen"
+      ],
+      "conditions": [
+        "amber_outage"
+      ]
+    }
+  }
+]

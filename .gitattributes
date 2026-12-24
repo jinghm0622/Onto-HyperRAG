@@ -1,0 +1,5 @@
+* text=auto eol=lf
+LICENSE -text
+/knowledge/*.json -text
+/datatest/intents.json -text
+/reproduction/v35/** -text

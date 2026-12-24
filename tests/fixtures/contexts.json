@@ -1,0 +1,109 @@
+[
+  {
+    "id": "demo-path",
+    "text": "The Amber path carries the Lumen stream with fast delivery.",
+    "concepts": [
+      "amber_path",
+      "lumen_service",
+      "fast_delivery"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "amber_path",
+          "lumen_service",
+          "fast_delivery"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "hasService",
+            "source": "amber_path",
+            "target": "lumen_service"
+          }
+        ]
+      }
+    ],
+    "constraints_structured": []
+  },
+  {
+    "id": "demo-limits",
+    "text": "The Lumen stream requires delay below 17 ms and throughput of at least 8 Mbps.",
+    "concepts": [
+      "lumen_service",
+      "delay",
+      "throughput"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "lumen_service",
+          "delay",
+          "throughput"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "requiresMetric",
+            "source": "lumen_service",
+            "target": "delay"
+          },
+          {
+            "relation": "requiresMetric",
+            "source": "lumen_service",
+            "target": "throughput"
+          }
+        ]
+      }
+    ],
+    "constraints_structured": [
+      {
+        "attribute": "delay",
+        "op": "<",
+        "value": 17,
+        "unit": "ms"
+      },
+      {
+        "attribute": "throughput",
+        "op": ">=",
+        "value": 8,
+        "unit": "Mbps"
+      }
+    ]
+  },
+  {
+    "id": "demo-failover",
+    "text": "During an Amber outage, pause Drift archive traffic and reroute Lumen stream traffic to the Teal path.",
+    "concepts": [
+      "amber_outage",
+      "drift_service",
+      "pause_drift",
+      "lumen_service",
+      "reroute_lumen",
+      "teal_path"
+    ],
+    "hyperedges": [
+      {
+        "members": [
+          "amber_outage",
+          "drift_service",
+          "pause_drift",
+          "lumen_service",
+          "reroute_lumen",
+          "teal_path"
+        ],
+        "relation_assertions": [
+          {
+            "relation": "triggersAction",
+            "source": "amber_outage",
+            "target": "pause_drift"
+          },
+          {
+            "relation": "triggersAction",
+            "source": "amber_outage",
+            "target": "reroute_lumen"
+          }
+        ]
+      }
+    ],
+    "constraints_structured": []
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "v2x-inq-001",
+    "question": "Factory control is crossing campus and metro domains. Apply the local deterministic transport and protection policies. Specify the latency and jitter limits, the prescribed scheduling and protection actions, and the named transport resources."
+  },
+  {
+    "id": "v2x-inq-002",
+    "question": "The real-time factory control slice is nearly full and shares infrastructure with bulk replication. The controller must keep its command broker local. Apply the documented slice, admission and broker policies, and return the queue separation, admission response, broker placement and deterministic transport resources."
+  },
+  {
+    "id": "v2x-inq-003",
+    "question": "For remote surgery, apply the site's deterministic encrypted transport and imaging separation policies. Return the qualitative delay and jitter goals, the encryption requirement, and the gateway and segmentation controls."
+  },
+  {
+    "id": "v2x-inq-004",
+    "question": "A hospital expects surgical media to keep running through path degradation while its robotic guidance inference stays near the operating site. Combine the surgical continuity and inference placement policies. Name the two protection actions, the standby path and the inference location."
+  },
+  {
+    "id": "v2x-inq-005",
+    "question": "An immersive training session needs the lab's documented media reservation. Return the action for reserving bandwidth and the qualitative bandwidth requirement."
+  },
+  {
+    "id": "v2x-inq-006",
+    "question": "Immersive training rooms consume local files, but some guidance goes to another campus. Use the lab policies to forward both flows and handle admission if the reserved media capacity is exhausted. Return the local forwarding, cross-site balancing and admission actions, and the bandwidth-floor requirement for guidance."
+  },
+  {
+    "id": "v2x-inq-007",
+    "question": "During peak-hour enterprise video conferences, what actions does the call-quality policy prescribe for queue treatment and capacity? Return those two actions."
+  },
+  {
+    "id": "v2x-inq-008",
+    "question": "A branch's video calls use a SaaS meeting platform over an SD-WAN overlay. With a congested underlay, combine the nearest-egress policy and the interactive media path selection option. Specify the egress requirement, both forwarding actions, and the named overlay."
+  },
+  {
+    "id": "v2x-inq-009",
+    "question": "High-definition security camera uploads need sustained uplink bandwidth and the site has a local analytics cluster. Apply the documented camera policies. Return the qualitative bandwidth target, processing and egress actions, and what may cross the WAN."
+  },
+  {
+    "id": "v2x-inq-010",
+    "question": "Camera uploads headed for central analytics have to pass the prescribed security chain, and many cameras can enter alarm mode together. Keep the chain in the plan during the burst. Return its action and two resources and the burst-control actions from the camera policy."
+  },
+  {
+    "id": "v2x-inq-011",
+    "question": "Bring branch business applications onto the documented encrypted overlay with application-class path selection. List the overlay condition, path selection action and named overlay resources."
+  },
+  {
+    "id": "v2x-inq-012",
+    "question": "At a branch, unknown Internet flows need the documented pre-breakout security chain, sensitive staff traffic must stay separate from guest Wi-Fi, and an unstable WAN provider cannot interrupt sessions. Combine these local policies and return the inspection and continuity requirements and the corresponding actions and firewall resource."
+  },
+  {
+    "id": "v2x-inq-013",
+    "question": "Disaster recovery replication should keep predictable throughput without starving interactive services. Apply the documented bandwidth-window policy and use the documented path-selection rule when links also carry industrial control. Return the two throughput/coexistence requirements and the two relevant actions."
+  },
+  {
+    "id": "v2x-inq-014",
+    "question": "A regulated disaster recovery replication job needs end-to-end protection while its chosen multi-WAN option keeps a route available for failover. Combine the regulated-records and large-job policies. Return the encryption requirement, path balancing action, standby path and gateway."
+  },
+  {
+    "id": "v2x-inq-015",
+    "question": "Use the documented default policy for emergency dispatch voice and incident signaling. What qualitative delay and availability targets apply, and what priority and reservation actions are prescribed?"
+  },
+  {
+    "id": "v2x-inq-016",
+    "question": "Mobile emergency dispatch must remain separate from public broadband and survive a single path failure. Combine the documented mobile access, diverse-path duplication and MPLS failover policies. Return the separation and failure-tolerance requirements, the two resilience actions, and the gateway and core resources."
+  },
+  {
+    "id": "v2x-inq-017",
+    "question": "Apply both the mobility policy and the public-access encryption policy for roaming IoT telemetry. Return the mobility and burst objectives, aggregation placement, feedback action and encrypted-session requirement with its gateway."
+  },
+  {
+    "id": "v2x-inq-018",
+    "question": "An IoT telemetry event makes thousands of sensors report at once. Raw analytics stay local and the regional data center should get summary events. Use the documented surge and local-analytics options and specify the collector and uplink actions, local egress action and destination and summary condition."
+  },
+  {
+    "id": "v2x-inq-019",
+    "question": "For bandwidth-light smart metering, use the standard local trust policy. Report its encryption requirement concept and the monitoring action it prioritizes."
+  },
+  {
+    "id": "v2x-inq-020",
+    "question": "Compromised smart meters on shared access are flooding the head-end. Apply the documented ingestion response and shared-access monitoring policy. Return the ingress mitigation and its location, and the separate inspection requirement and monitoring resource."
+  },
+  {
+    "id": "v2x-inq-021",
+    "question": "Factory control and disaster recovery replication contend for WAN capacity across campus and metro. Use the documented factory delay and path-protection rules and the replication coexistence rules. Return the control latency bound, control protection actions and standby path, plus replication throughput, rate handling and contention steering."
+  },
+  {
+    "id": "v2x-inq-022",
+    "question": "A hospital carries remote surgery and central security camera analytics together. Apply the surgical deterministic and continuity policies and keep the camera traffic on its own prescribed central-analytics chain. Return the surgical deterministic requirement, protection action and standby path and the camera chain action and its two resources."
+  },
+  {
+    "id": "v2x-inq-023",
+    "question": "At a branch, SaaS video meetings should avoid the headquarters detour while sensitive finance applications stay separate from guest Wi-Fi on the encrypted overlay. Apply the documented policies and return each service's condition and forwarding or isolation actions, plus the named overlay."
+  },
+  {
+    "id": "v2x-inq-024",
+    "question": "During a city response, preserve emergency dispatch protection while mobile IoT sensors generate a common-event surge. Apply the dispatch scheduling and single-failure plan and both telemetry policies. Return dispatch continuity and priority actions, and the mobility objective, telemetry feedback and collector and queue actions."
+  },
+  {
+    "id": "v2x-inq-025",
+    "question": "Use the deterministic transport policy for factory control. What end-to-end latency and jitter limits does it set?"
+  },
+  {
+    "id": "v2x-inq-026",
+    "question": "What qualitative delay and jitter targets does the local deterministic transport policy state for remote surgical sessions?"
+  },
+  {
+    "id": "v2x-inq-027",
+    "question": "What qualitative uplink bandwidth target does the documented policy specify for high-definition security camera transport?"
+  },
+  {
+    "id": "v2x-inq-028",
+    "question": "For branch business applications, identify the documented overlay encryption state and name the overlay itself."
+  },
+  {
+    "id": "v2x-inq-029",
+    "question": "What throughput target does the local policy specify for disaster recovery replication? Return just the service and qualitative throughput."
+  },
+  {
+    "id": "v2x-inq-030",
+    "question": "Which scheduling action does the local emergency dispatch policy mandate? Return just the service and action."
+  },
+  {
+    "id": "v2x-inq-031",
+    "question": "For live UAV video backhaul, give me the end-to-end latency limit in the baseline policy."
+  },
+  {
+    "id": "v2x-inq-032",
+    "question": "What transport resources does the deterministic factory control profile name? List only the resources and service."
+  },
+  {
+    "id": "v2x-inq-033",
+    "question": "Send the nightly archive from the campus to its backup site. Use the reference table's data-transfer profile and return its bandwidth and delay bounds."
+  },
+  {
+    "id": "v2x-inq-034",
+    "question": "The operations team needs a voice call between the control room and the field desk. Use the reference voice-call profile and return its latency and packet-loss limits."
+  },
+  {
+    "id": "v2x-inq-035",
+    "question": "For normal immersive media rendering, which action does the local reservation policy use to guarantee capacity?"
+  },
+  {
+    "id": "v2x-inq-036",
+    "question": "What forwarding action does the lab prescribe when XR training rooms consume content available at their own campus?"
+  },
+  {
+    "id": "v2x-inq-037",
+    "question": "For a SaaS video conference at a branch, what egress location does the local meeting policy specify?"
+  },
+  {
+    "id": "v2x-inq-038",
+    "question": "Give the two call-quality requirement concepts from the busy-hour enterprise video conference policy."
+  },
+  {
+    "id": "v2x-inq-039",
+    "question": "Only alerts or archived clips should cross the WAN from our local security camera analytics. Under the documented option, how should the local traffic exit?"
+  },
+  {
+    "id": "v2x-inq-040",
+    "question": "Which two security resources does the central security-camera analytics chain require? I only need the resource names."
+  },
+  {
+    "id": "v2x-inq-041",
+    "question": "Carry an interactive video call between two teaching rooms. Apply the application QoS reference for video calls and report its bandwidth, delay and packet-loss limits."
+  },
+  {
+    "id": "v2x-inq-042",
+    "question": "When a large disaster recovery replication job uses the documented multi-WAN option, which fallback transport resource is kept available?"
+  },
+  {
+    "id": "v2x-inq-043",
+    "question": "Support emergency assurance traffic for a response exercise. Use the reference table's emergency-assurance profile and return the delay and loss limits."
+  },
+  {
+    "id": "v2x-inq-044",
+    "question": "We are provisioning emergency dispatch on the MPLS core. Which failover action does the local dispatch transport plan prefer?"
+  },
+  {
+    "id": "v2x-inq-045",
+    "question": "What is the dominant requirement concept for IoT telemetry from mobile assets according to the mobility policy?"
+  },
+  {
+    "id": "v2x-inq-046",
+    "question": "What may the regional core receive when the IoT telemetry system uses the documented local raw-feed analytics option?"
+  },
+  {
+    "id": "v2x-inq-047",
+    "question": "Send a live event broadcast from the venue to the production hub. Use the reference broadcast profile and report its bandwidth and packet-loss bounds."
+  },
+  {
+    "id": "v2x-inq-048",
+    "question": "Provision a video conference and cap packet loss at 0.7% inclusive. Record that bound."
+  },
+  {
+    "id": "v2x-inq-049",
+    "question": "Set the uplink bandwidth requirement for the security camera stream to exactly 12 Mbps."
+  },
+  {
+    "id": "v2x-inq-050",
+    "question": "Give disaster recovery replication more than 75 Mbps for tonight's transfer."
+  },
+  {
+    "id": "v2x-inq-051",
+    "question": "Reserve at least 4 Mbps for the IoT telemetry service during the collection window."
+  },
+  {
+    "id": "v2x-inq-052",
+    "question": "While an active UAV video feed encounters a degraded radio path, carry forward its baseline latency cap and use the documented alternate-path response. Return the cap plus the steering and reroute actions."
+  },
+  {
+    "id": "v2x-inq-053",
+    "question": "Apply the factory control policy for timed forwarding and the campus-to-metro protection policy. List the jitter bound, the required TSN resource, and the core and standby-path resources."
+  },
+  {
+    "id": "v2x-inq-054",
+    "question": "Factory control shares infrastructure with replication. Combine the documented deterministic scheduling rule with the queue isolation requirement. Report the scheduling action and queue condition without assuming the slice is saturated."
+  },
+  {
+    "id": "v2x-inq-055",
+    "question": "The factory command broker should stay local and new industrial automation sessions face a nearly saturated slice. Report the policy's placement, queue isolation and admissions controls."
+  },
+  {
+    "id": "v2x-inq-056",
+    "question": "At the branch, synchronize archive files while operators make voice calls. Apply the application reference table separately. Return the data-transfer loss cap and the voice bandwidth and latency limits."
+  },
+  {
+    "id": "v2x-inq-057",
+    "question": "For remote surgery, use the documented deterministic forwarding and nearby inference placement policies. Return the deterministic requirement and where the inference must run."
+  },
+  {
+    "id": "v2x-inq-058",
+    "question": "A video call shares the same site with a separate live event broadcast. Use the reference table for both flows. Keep their bandwidth and delay requirements distinct in the output."
+  },
+  {
+    "id": "v2x-inq-059",
+    "question": "XR training keeps its reserved media capacity. When that capacity is exhausted, apply the documented new-session rule. Return the media capacity concept, reservation action and admissions action."
+  },
+  {
+    "id": "v2x-inq-060",
+    "question": "For immersive training, a campus serves most content locally but carries guidance between sites. Use the documented forwarding plans, including the cross-campus bandwidth-floor condition."
+  },
+  {
+    "id": "v2x-inq-061",
+    "question": "Enterprise video conferences use the busy-hour policy over a congested SD-WAN. Return the qualitative loss objective and the two path policy outputs: the steering action and overlay resource."
+  },
+  {
+    "id": "v2x-inq-062",
+    "question": "For an emergency exercise, use the reference emergency-assurance profile. A routine voice call is running separately. Use the reference voice delay cap, but for this call require packet loss no greater than 1%. Return the emergency bandwidth and loss bounds and the two voice limits."
+  },
+  {
+    "id": "v2x-inq-063",
+    "question": "Use the documented preprocessing option and local-analytics egress policy for security cameras. Return the two processing or forwarding actions and what is permitted across the WAN."
+  },
+  {
+    "id": "v2x-inq-064",
+    "question": "Specify the required firewall and IDS resources for central security camera analytics plus the uplink queue action from the camera alarm-burst policy."
+  },
+  {
+    "id": "v2x-inq-065",
+    "question": "Branch business applications need encrypted SD-WAN and guest separation for their finance and HR traffic. Use both documented policies and return the encryption and separation conditions plus the segmentation action."
+  },
+  {
+    "id": "v2x-inq-066",
+    "question": "Before unknown Internet traffic leaves the branch, its documented inspection path must be imposed. Independently, keep branch sessions alive during an unstable WAN provider. Return the inspection requirement, firewall resource and session continuity condition."
+  },
+  {
+    "id": "v2x-inq-067",
+    "question": "For a large disaster recovery replication job, select the policy's rate handling alongside multi-link balancing and the documented failover resource. No capacity values are requested."
+  },
+  {
+    "id": "v2x-inq-068",
+    "question": "Regulated disaster recovery replication should follow the protection policy and the scheduled bandwidth windows. Return the encryption requirement concept and gateway, and the documented windows condition."
+  },
+  {
+    "id": "v2x-inq-069",
+    "question": "Use the default emergency dispatch reservation action while preparing the documented MPLS fast-failover option. Return the reservation and failover actions and the core resource."
+  },
+  {
+    "id": "v2x-inq-070",
+    "question": "An archive upload and an interactive video call run together. Caution: the upload now needs at least 3 Mbps. Use the reference data-transfer delay limit and the reference video-call delay and packet-loss limits. Keep this bandwidth override on the upload only."
+  },
+  {
+    "id": "v2x-inq-071",
+    "question": "An event site carries emergency-assurance traffic and a live broadcast. Use the application reference table and return each flow's delay and packet-loss bounds. Do not assign one service's delay limit to the other."
+  },
+  {
+    "id": "v2x-inq-072",
+    "question": "Use the secure gateway and subnet isolation specified for smart metering, with trust monitoring from the metering protection policy. Return the gateway, both actions and subnet separation condition."
+  },
+  {
+    "id": "v2x-inq-073",
+    "question": "A damaged radio backhaul link carries active UAV video alongside emergency dispatch. Use the documented baseline video latency cap while applying the reroute procedure and yielding to emergency dispatch. Preserve reserved video capacity and return the affected constraints and video actions."
+  },
+  {
+    "id": "v2x-inq-074",
+    "question": "Factory control traverses campus and metro while new sessions approach slice saturation. Apply the documented timed transport, protected path and admission policies together. Preserve the latency bound during path protection and specify both the relevant protection and admission actions and standby path."
+  },
+  {
+    "id": "v2x-inq-075",
+    "question": "Factory control is running in a nearly full real-time slice alongside bulk replication. Keep its broker local and protect its jitter target. Combine the deterministic, saturation and edge broker policies and return those three requirements plus the admission action and transport resources."
+  },
+  {
+    "id": "v2x-inq-076",
+    "question": "When a surgical link degrades, keep remote surgery encrypted, protected and separated from ordinary imaging. Apply the documented transport, continuity and gateway policies. Return the encryption and continuity controls and the two paths or gateways the policies name for protection and separation."
+  },
+  {
+    "id": "v2x-inq-077",
+    "question": "Robotic surgery must keep deterministic transport during link degradation. Preserve high-priority scheduling and local guidance inference while applying the continuity policy. Return the two transport actions, path and inference placement, and the deterministic concept."
+  },
+  {
+    "id": "v2x-inq-078",
+    "question": "The immersive media pool is exhausted while an existing XR room uses campus-local content. Use the documented local exit, reservation and new-session policies so the existing stream keeps its reservation. Return the egress and admission actions, and the capacity concept and reservation action for the stream."
+  },
+  {
+    "id": "v2x-inq-079",
+    "question": "During cross-campus immersive guidance, planned sessions must keep the reserved bandwidth floor. At exhaustion, handle extra sessions under the documented admissions policy without substituting admission control for path balancing. Report the floor condition and the three actions from the reservation, admission and guidance policies."
+  },
+  {
+    "id": "v2x-inq-080",
+    "question": "A branch is running enterprise SaaS video meetings at peak time. Keep nearest egress while routing around congested WAN segments and keeping the busy-hour jitter and loss objectives. Include the two QoS concepts, egress condition and three queue or path actions from the documented policies."
+  },
+  {
+    "id": "v2x-inq-081",
+    "question": "An executive SaaS video meeting uses the nearest branch egress. If one WAN segment is congested, select paths around it and use the multi-WAN continuity option while retaining the same egress. Return the egress condition, named overlay and the three forwarding actions."
+  },
+  {
+    "id": "v2x-inq-082",
+    "question": "Security cameras perform edge preprocessing, with selected clips forwarded to central analytics. When many cameras alarm together, keep the forwarding chain intact and apply the burst treatment. Return processing and burst actions plus the required chain action and both chain resources."
+  },
+  {
+    "id": "v2x-inq-083",
+    "question": "A security camera site has both edge preprocessing and local analytics. After a simultaneous alarm, protect the uplink with the documented burst plan but let only alerts and archived clips leave the site. Report the local processing and egress actions, allowed WAN content and burst actions."
+  },
+  {
+    "id": "v2x-inq-084",
+    "question": "Use the branch encrypted overlay for enterprise applications. Unknown Internet flows must follow the security chain before local breakout, while finance and HR retain guest separation. Return the overlay and separation conditions, the inspection condition and the chain, breakout and segmentation actions with the firewall resource."
+  },
+  {
+    "id": "v2x-inq-085",
+    "question": "A branch WAN provider becomes unstable while encrypted finance flows remain on the overlay. Keep guest separation and encrypted connectivity through the documented reroute. Return the overlay and continuity conditions, segmentation and path actions and the two named gateways."
+  },
+  {
+    "id": "v2x-inq-086",
+    "question": "When a branch provider is unstable, maintain existing sessions but enforce the pre-breakout security chain for unfamiliar Internet flows and keep sensitive users apart from guests. Return the session and inspection conditions, traffic steering, firewall chain and segmentation, and the firewall resource."
+  },
+  {
+    "id": "v2x-inq-087",
+    "question": "A large disaster recovery replication job can use several WAN links but some carry industrial control. Select the documented load balancing and fallback option subject to the contention steering and rate limit rules. Return the interactive service protection condition, three path or rate actions and the standby path."
+  },
+  {
+    "id": "v2x-inq-088",
+    "question": "Replicate regulated disaster recovery records on the scheduled window. When a link is also carrying remote surgery, separate replication using the documented steering rule and keep the encryption across the protected transfer. Return the window condition, two rate and path actions, encryption and gateway."
+  },
+  {
+    "id": "v2x-inq-089",
+    "question": "A protected disaster recovery replication job carries regulated records. Keep encryption and the required gateway on a multi-link route with a standby, but steer replication away from links shared with industrial control. Return the configured actions and resources, and the encryption concept."
+  },
+  {
+    "id": "v2x-inq-090",
+    "question": "Emergency dispatch over MPLS must keep reserved capacity during congestion and maintain continuity if a path fails. Apply the dispatch reservation, diversity and precomputed failover rules. Return the reservation, duplication and reroute actions, the failure tolerance and core resource."
+  },
+  {
+    "id": "v2x-inq-091",
+    "question": "A mobile dispatch vehicle enters public coverage while its WAN transport needs the documented MPLS failover plan. Retain the default priority action and isolation from public traffic during failover. Name the scheduling and reroute actions, separation condition and gateway and core resources."
+  },
+  {
+    "id": "v2x-inq-092",
+    "question": "Emergency dispatch sessions from mobile command vehicles must survive losing one path without giving up their gateway isolation. Combine the diverse-path and MPLS failover plans with the mobility access policy. Report both continuity actions, single-failure tolerance and the named core and gateway."
+  },
+  {
+    "id": "v2x-inq-093",
+    "question": "Mobile IoT sensors report a common event while roaming on public access. Keep the mobility requirement and encrypted sessions while using collector load balancing and uplink queue shaping. Return the mobility and session requirements, burst actions and public access gateway."
+  },
+  {
+    "id": "v2x-inq-094",
+    "question": "For mobile IoT telemetry, aggregate at the edge under the feedback policy, keep sessions encrypted on public access, and forward summaries to the regional data center when only local analytics needs raw readings. Give aggregation placement, feedback and breakout actions, session and summary conditions and destination and gateway."
+  },
+  {
+    "id": "v2x-inq-095",
+    "question": "Several compromised smart meters are flooding the ingestion edge. Apply the rate response while preserving encryption and enterprise subnet separation. Return the security concepts, ingestion and segmentation actions, and required gateway and edge resources."
+  },
+  {
+    "id": "v2x-inq-096",
+    "question": "Separate smart meters from enterprise users while shared access reports require replay monitoring and a flood is hitting the head-end. Keep inspection in the plan after traffic is rate limited. Return the isolation and monitoring conditions, mitigation and segmentation actions, and the IDS resource."
+  },
+  {
+    "id": "v2x-inq-097",
+    "question": "Factory control crosses campus and metro on a WAN that also carries disaster recovery replication. Preserve the documented control jitter limit, priority action and standby transport. Keep replication from starving interactive flows and select its contention steering and rate control. Return those service requirements and actions."
+  },
+  {
+    "id": "v2x-inq-098",
+    "question": "During a hospital link problem, reserve the documented surgical continuity actions for surgical media while camera alarm uploads still use their central security chain and their burst queue. Include surgical delay as a qualitative target, both surgical protection actions, and the camera forwarding and queue actions plus IDS."
+  },
+  {
+    "id": "v2x-inq-099",
+    "question": "Branch SaaS video and business applications share the WAN during a provider failure. Video uses nearest egress. Branch flows keep encrypted overlay sessions and finance guest separation while following the documented continuity option. Return the three requirements for branch flows, video egress requirement, and forwarding and segmentation actions."
+  },
+  {
+    "id": "v2x-inq-100",
+    "question": "Preserve dispatch reservations and one-path-failure tolerance while roaming IoT assets share the infrastructure. Apply the two dispatch policies and both telemetry mobility and public-access policies. Return the dispatch reservation and duplication controls and failure requirement, and the telemetry continuity concept, session condition and gateway."
+  }
+]
