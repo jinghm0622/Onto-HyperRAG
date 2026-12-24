@@ -14,6 +14,8 @@ The [intent test set](datatest/intents.json) contains 100 network intents with o
 
 ## Pipeline
 
+The [core implementation](onto-hyperrag/) is available in Python and on the command line as `hyperrag`.
+
 1. **Construct** an ontology-aligned hypergraph from network documents and index its nodes and hyperedges.
 2. **Retrieve** concepts and higher-order facts through separate channels, then merge duplicate evidence and keep its sources.
 3. **Translate** the intent and selected evidence into a structured network requirement with a model.

@@ -74,10 +74,10 @@ python -m hyperrag --data tests/fixtures --online translate "Apply the documente
 
 | 环节 | 代码入口 |
 | --- | --- |
-| 本体与超图构建 | [概念对齐](../hyperrag/ontology.py)、[模式校验](../hyperrag/ontology_schema.py)、[抽取提示词](../hyperrag/prompt.py)、[建图与索引](../hyperrag/index.py) |
-| 双通道检索与融合 | [operate.py](../hyperrag/operate.py) 从超节点扩展至关联超边，从超边恢复成员节点。融合时先处理超边通道结果，再补充超节点通道结果，去重并保留来源通道。 |
-| 证据筛选与重排序 | [evidence.py](../hyperrag/evidence.py) 的 `prepare_translation_evidence` 组织超边和文本。[配置](../config.json)中的四项权重用于融合后的超边重排序。 |
-| 意图转译 | [translate](../hyperrag/evidence.py) 结合[任务指令](../hyperrag/vocabulary.py)、意图和证据生成结构化需求，再[核验输出](../hyperrag/requirement_alignment.py)。 |
+| 本体与超图构建 | [概念对齐](../onto-hyperrag/ontology.py)、[模式校验](../onto-hyperrag/ontology_schema.py)、[抽取提示词](../onto-hyperrag/prompt.py)、[建图与索引](../onto-hyperrag/index.py) |
+| 双通道检索与融合 | [operate.py](../onto-hyperrag/operate.py) 从超节点扩展至关联超边，从超边恢复成员节点。融合时先处理超边通道结果，再补充超节点通道结果，去重并保留来源通道。 |
+| 证据筛选与重排序 | [evidence.py](../onto-hyperrag/evidence.py) 的 `prepare_translation_evidence` 组织超边和文本。[配置](../config.json)中的四项权重用于融合后的超边重排序。 |
+| 意图转译 | [translate](../onto-hyperrag/evidence.py) 结合[任务指令](../onto-hyperrag/vocabulary.py)、意图和证据生成结构化需求，再[核验输出](../onto-hyperrag/requirement_alignment.py)。 |
 | 实验与评估 | [五种方法](../experiments/baselines.py)、[槽位匹配](../experiments/slots.py)、[指标与 Bootstrap](../experiments/metrics.py)、[运行与开销统计](../experiments/runner.py) |
 
 Easy、Medium 和 Hard 来自参考标注中的 `complexity`，由数据准备者指定。评估按难度和槽位类型分别汇总。五类计分槽位为业务、约束概念、约束值、动作和资源。网络状态作为上下文。约束值匹配会规范数字格式，保留比较符和单位，因此 `< 17 ms` 与 `<= 17 ms` 按不同要求处理。

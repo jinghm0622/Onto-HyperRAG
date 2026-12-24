@@ -41,10 +41,10 @@ See the [two panels and command-line options](../experiments/ablation/README.md)
 
 | Stage | Entry point |
 | --- | --- |
-| Ontology and construction | [Concept alignment](../hyperrag/ontology.py), [schema](../hyperrag/ontology_schema.py), [index_documents](../hyperrag/index.py) and [extraction prompts](../hyperrag/prompt.py) |
-| Dual-channel retrieval | [operate.py](../hyperrag/operate.py) expands nodes to incident edges and edges to member nodes. `_merge_retrieval_items` combines results with edge-channel items first and preserves channel labels. |
-| Evidence selection | [prepare_translation_evidence](../hyperrag/evidence.py) selects supporting text and hyperedges. The four weights in [config.json](../config.json) rerank hyperedges after fusion. |
-| Translation | [translate](../hyperrag/evidence.py) sends the intent and selected evidence with [task instructions](../hyperrag/vocabulary.py) and [checks the frame](../hyperrag/requirement_alignment.py). |
+| Ontology and construction | [Concept alignment](../onto-hyperrag/ontology.py), [schema](../onto-hyperrag/ontology_schema.py), [index_documents](../onto-hyperrag/index.py) and [extraction prompts](../onto-hyperrag/prompt.py) |
+| Dual-channel retrieval | [operate.py](../onto-hyperrag/operate.py) expands nodes to incident edges and edges to member nodes. `_merge_retrieval_items` combines results with edge-channel items first and preserves channel labels. |
+| Evidence selection | [prepare_translation_evidence](../onto-hyperrag/evidence.py) selects supporting text and hyperedges. The four weights in [config.json](../config.json) rerank hyperedges after fusion. |
+| Translation | [translate](../onto-hyperrag/evidence.py) sends the intent and selected evidence with [task instructions](../onto-hyperrag/vocabulary.py) and [checks the frame](../onto-hyperrag/requirement_alignment.py). |
 | Evaluation | [Five methods](../experiments/baselines.py), [slot matching](../experiments/slots.py), [metrics and bootstrap](../experiments/metrics.py), [execution and profiling](../experiments/runner.py) |
 
 The scorer reads the assigned complexity label from each reference. It scores service, constraint concept, constraint value, action and resource. Conditions supply context. Comparisons preserve operators and units, so `< 17 ms` and `<= 17 ms` differ. See the [project README](../README.md) for comparison and scoring commands.
