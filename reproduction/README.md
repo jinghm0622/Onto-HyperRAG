@@ -21,6 +21,6 @@ The offline example uses local hashed vectors for functional checks. The model-b
 
 Only Onto-HyperRAG applies [frame verification](../onto-hyperrag/requirement_alignment.py), [resource selection](../onto-hyperrag/resource_scope.py) and [property alignment](../onto-hyperrag/retrieved_properties.py). Resource and property rules were developed on the evaluation set. Performance on independent intents remains unverified.
 
-Archive replay uses the [recorded configuration](manifest.json). The [V3.5 code](v35/) is provided for inspection. Its optional adapters use [additional dependencies](requirements.txt). The [main implementation](../onto-hyperrag/) runs with the [root dependencies](../requirements.txt).
+The [V3.5 code](v35/) is provided for inspection. Its optional adapters use [additional dependencies](requirements.txt). The [main implementation](../onto-hyperrag/) runs with the [root dependencies](../requirements.txt).
 
 This software extends iMoonLab/Hyper-RAG. See the [license](../LICENSE).

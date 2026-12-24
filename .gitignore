@@ -64,7 +64,6 @@ predictions/
 !/knowledge/contexts.json
 !/knowledge/ontology.json
 !/knowledge/schema.json
-!/reproduction/manifest.json
 !/reproduction/v35/reproduce/configs/onto_hyperrag_v35_source_repaired.json
 
 # Small fictional knowledge base used by the offline tests.

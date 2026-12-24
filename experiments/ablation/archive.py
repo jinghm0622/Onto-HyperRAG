@@ -27,7 +27,10 @@ async def archived_index(args):
         raise ValueError("Unexpected archived index manifest.")
     manifest = read_json(index)
     vectors = args.archive / "caches/v35_query_vectors" / CONTRACT[:20]
-    settings = read_json(ROOT / "reproduction/manifest.json")
+    settings_file = folder / "replay_settings.json"
+    if not settings_file.is_file():
+        raise ValueError("Archive replay requires replay_settings.json beside index.json.")
+    settings = read_json(settings_file)
     for name, digest in settings["data_sha256"].items():
         if sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Bundled input changed: {name}")

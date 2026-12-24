@@ -1,4 +1,4 @@
-"""Check the public inputs and recorded configuration without loading answers."""
+"""Check public inputs, source integrity and the default retrieval configuration."""
 
 import hashlib
 import unittest
@@ -10,21 +10,24 @@ from hyperrag.refinement import refine_translation
 
 
 class V35Inputs(unittest.TestCase):
-    def test_snapshot(self):
-        manifest = read_json(ROOT / "reproduction/manifest.json")
-        for folder, entries in ((ROOT, manifest["data_sha256"]),
-                                (ROOT / "reproduction/v35", manifest["source_sha256"])):
-            for name, expected in entries.items():
-                with self.subTest(file=name):
-                    self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), expected)
+    def test_release_integrity(self):
+        snapshot = ROOT / "reproduction/v35"
+        files = [ROOT / "datatest/intents.json", *KNOWLEDGE.glob("*.json"),
+                 *snapshot.rglob("*.py"), *snapshot.rglob("*.json")]
+        checksum = hashlib.sha256()
+        for path in sorted(files, key=lambda p: p.relative_to(ROOT).as_posix()):
+            checksum.update(hashlib.sha256(path.read_bytes()).digest())
+        self.assertEqual(checksum.hexdigest(),
+                         "5309267e1cef8b3e8606bd1008727789ce2ce7f625d3c9511ecf3919e4c4e05a")
+
+    def test_public_configuration(self):
         contexts, ontology, schema = load_knowledge(KNOWLEDGE)
         self.assertEqual((len(contexts), len(ontology)), (97, 106))
         for directory in (KNOWLEDGE, ROOT / "tests/fixtures"):
             self.assertEqual(load_profile(directory)["deployment_defaults"]["cosine_threshold"], 0.40)
-        self.assertEqual(manifest["generation"]["cosine_threshold"], 0.20)
         instructions = translation_instructions(contexts, ontology, schema)
         self.assertEqual(hashlib.sha256(instructions.encode()).hexdigest(),
-                         manifest["instructions_sha256"])
+                         "64607e6a43633ef846522ed27ba83ea6e732fdc7c5f6f40349698e384f64c1d8")
 
     def test_replay_rejects_mismatched_questions(self):
         item = {"id": "a", "question": "Requested service"}
