@@ -4,7 +4,7 @@
 
 **Repository maintainer** · Huimin Jing
 
-Onto-HyperRAG translates natural-language intents into structured network requirements. The framework aligns network concepts with a domain ontology, retrieves hypernodes and hyperedges through two channels, and provides a language model with structured evidence and source references.
+Onto-HyperRAG translates natural-language intents into structured network requirements. An ontology guides a language model in extracting concepts, factual blocks and directed relations from network documents. Onto-HyperRAG builds an intent hypergraph and retrieves evidence through separate hypernode and hyperedge channels to guide translation.
 
 [English guide](docs/README.md) · [中文指南](docs/README.zh-CN.md) · [Source code](onto-hyperrag/) · [Commands](docs/commands.md)
 
@@ -12,21 +12,23 @@ Onto-HyperRAG translates natural-language intents into structured network requir
 
 *Fig. 1. From network knowledge to evidence-guided intent translation.*
 
-## Quick start
+## Automatic hypergraph construction and intent translation
 
-Run from the repository root with Python 3.10. The offline example builds a hypergraph from annotated sources and retrieves evidence using local hashed vectors. No API key is required.
+From the project root, install the dependencies with Python 3.10.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m hyperrag --data knowledge build
-python -m hyperrag --data knowledge retrieve "Which protection policies apply to factory control traffic?"
 ```
 
-For model-backed translation, configure the [API endpoints](docs/commands.md#model-backed-translation-and-comparison) before running the following command. It sends data to your configured providers and may incur charges.
+Configure the [model and embedding endpoints](docs/commands.md#model-backed-translation-and-comparison). The commands below send source text and queries to those services and may incur charges.
 
 ```sh
-python -m hyperrag --data knowledge --online translate "Which protection policies apply to factory control traffic?"
+python -m hyperrag --data knowledge --online --construction llm build
+python -m hyperrag --data knowledge --online --construction llm retrieve "Which protection policies apply to factory control traffic?"
+python -m hyperrag --data knowledge --online --construction llm translate "Which protection policies apply to factory control traffic?"
 ```
+
+The first command builds the hypergraph and both vector indexes. The next two reuse them for retrieval and translation. For a local demonstration without API calls, see the [offline example](docs/README.md#follow-one-intent-offline).
 
 ## Resources
 

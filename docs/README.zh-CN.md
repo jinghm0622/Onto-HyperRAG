@@ -28,22 +28,23 @@ conda activate onto-hyperrag
 python -m pip install -r requirements.txt
 ```
 
-## 使用随附知识库
+## 自动构建意图超图与意图转译
 
-离线示例根据已有标注建图，使用本地哈希向量检索。使用模型自动抽取时，在 `build` 或 `translate` 前加入 `--online --construction llm`。
+系统在网络领域本体的引导下，使用大语言模型从原始网络文本中抽取概念、事实块及显式有向关系。经概念归一化和本体模式校验后，系统构建意图超图，并分别建立超节点和超边向量索引。
 
-```sh
-python -m hyperrag --data knowledge build
-python -m hyperrag --data knowledge retrieve "Which protection policies apply to factory control traffic?"
-```
-
-配置模型服务后，以下命令会将 100 条意图发送到指定服务，可能产生费用。它只保存预测和运行开销，不进行 F1 统计。
+在环境变量中配置 `EMB_API_KEY`、`EMB_BASE_URL`、`LLM_API_KEY` 和 `LLM_BASE_URL`。以下命令会将文本发送至配置的模型服务，可能产生费用。
 
 ```sh
-python -m experiments --data knowledge run --online --intents datatest/intents.json --output ../intent-run
+python -m hyperrag --data knowledge --online --construction llm build
+python -m hyperrag --data knowledge --online --construction llm retrieve "Which protection policies apply to factory control traffic?"
+python -m hyperrag --data knowledge --online --construction llm translate "Which protection policies apply to factory control traffic?"
 ```
 
-## 用一条虚构意图看懂证据检索
+三个命令依次完成自动建图、双通道证据检索和意图转译。检索和转译沿用建图时的配置，复用已生成的索引。
+
+## 离线检索示例
+
+以下示例使用预标注的虚构数据与本地哈希向量，无需调用模型。
 
 ```sh
 python -m hyperrag --data tests/fixtures retrieve "Apply the documented delay and throughput limits to the Lumen stream."
@@ -60,14 +61,6 @@ python -m hyperrag --data tests/fixtures retrieve "Apply the documented delay an
   "lumen_service.delay": {"op": "<", "value": 17, "unit": "ms"},
   "lumen_service.throughput": {"op": ">=", "value": 8, "unit": "Mbps"}
 }
-```
-
-## 使用模型转译
-
-在环境变量中配置 `EMB_API_KEY`、`EMB_BASE_URL`、`LLM_API_KEY` 和 `LLM_BASE_URL`。核对 [config.json](../config.json) 中的模型名称和向量维度，必要时通过 `EMB_MODEL`、`LLM_MODEL` 和 `EMB_DIM` 覆盖。在线运行会向配置的服务发送文本，可能产生费用。
-
-```sh
-python -m hyperrag --data tests/fixtures --online translate "Apply the documented delay and throughput limits to the Lumen stream."
 ```
 
 ## 评估

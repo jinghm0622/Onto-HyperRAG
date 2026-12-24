@@ -33,14 +33,14 @@ The local demonstration uses source annotations, whitespace tokenization and has
 Set `EMB_API_KEY`, `EMB_BASE_URL`, `LLM_API_KEY` and `LLM_BASE_URL` in the environment for compatible endpoints. Model overrides are `EMB_MODEL`, `EMB_DIM`, `LLM_MODEL` and `REASONING_EFFORT`. Online commands send input text to those endpoints and may incur charges.
 
 ```sh
-python -m hyperrag --data ../inputs --online translate "Your network intent"
-python -m experiments --data ../inputs run --online --output ../run
+python -m hyperrag --data ../inputs --online --construction llm translate "Your network intent"
+python -m experiments --data ../inputs run --online --construction llm --output ../run
 ```
 
 For the 100 public questions and the matching knowledge corpus, run the following command after configuring model access.
 
 ```sh
-python -m experiments --data knowledge run --online --intents datatest/intents.json --output ../intent-run
+python -m experiments --data knowledge run --online --construction llm --intents datatest/intents.json --output ../intent-run
 ```
 
 This command sends queries to the configured models and saves predictions and runtime measurements. Slot scoring is a separate command requiring reference annotations.
@@ -53,7 +53,7 @@ Use a new external output directory for each run. All five methods use the same 
 - **HyperRAG** uses model-extracted keywords and hypergraph retrieval.
 - **Onto-HyperRAG** retrieves ontology-aligned concepts and facts, selects source-linked evidence, verifies the generated frame and aligns requested resources and properties with the retrieved sources.
 
-The three retrieval baselines share a plain index built from source text. Onto-HyperRAG uses a separate index built from source annotations by default. Use `--construction llm` to extract its facts from text. Implementations of the graph baselines follow this project's comparison protocol.
+The three retrieval baselines share a plain index built from source text. The commands above use `--construction llm` to extract facts from text for Onto-HyperRAG. Omitting this option selects annotation-based construction. Implementations of the graph baselines follow this project's comparison protocol.
 
 ## Retrieval ablations
 

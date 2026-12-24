@@ -13,7 +13,17 @@
 
 The default retrieval threshold is 0.40, with up to 20 initial candidates per channel. See [configuration](../reproduction/README.md) for the encoder and reranking weights.
 
-Run these commands from the project root after installing the dependencies.
+## Automatic construction and translation
+
+Configure the [model and embedding endpoints](commands.md#model-backed-translation-and-comparison). These commands send text to the configured providers and may incur charges.
+
+```sh
+python -m hyperrag --data knowledge --online --construction llm build
+python -m hyperrag --data knowledge --online --construction llm retrieve "Which protection policies apply to factory control traffic?"
+python -m hyperrag --data knowledge --online --construction llm translate "Which protection policies apply to factory control traffic?"
+```
+
+The model extracts facts from source text under ontology guidance. The system validates candidate hyperedges and builds separate hypernode and hyperedge indexes. Keep `--construction llm` on all three commands to reuse these indexes. Inspect `intent_frame`, `verification` and `evidence` in the translation output.
 
 ## Follow one intent offline
 
@@ -31,16 +41,6 @@ The offline path builds an index from annotated sources and uses hashed vectors.
   "lumen_service.throughput": {"op": ">=", "value": 8, "unit": "Mbps"}
 }
 ```
-
-## Generate a frame with a model
-
-Configure `EMB_API_KEY`, `EMB_BASE_URL`, `LLM_API_KEY` and `LLM_BASE_URL` in the environment. Check the model names and embedding dimension in [config.json](../config.json) against your endpoints. Override them via `EMB_MODEL`, `LLM_MODEL` and `EMB_DIM`. Online commands send text to your providers and may incur charges.
-
-```sh
-python -m hyperrag --data tests/fixtures --online translate "Apply the documented delay and throughput limits to the Lumen stream."
-```
-
-Inspect `intent_frame`, `verification` and `evidence`. If no passage is selected, the command returns `insufficient_evidence`. To extract facts from text using a model, add `--construction llm` before `translate`.
 
 ## Retrieval ablations
 
