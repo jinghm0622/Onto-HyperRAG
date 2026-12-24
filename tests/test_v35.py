@@ -17,11 +17,11 @@ class V35Inputs(unittest.TestCase):
             for name, expected in entries.items():
                 with self.subTest(file=name):
                     self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), expected)
-        profile = load_profile(KNOWLEDGE)
         contexts, ontology, schema = load_knowledge(KNOWLEDGE)
         self.assertEqual((len(contexts), len(ontology)), (97, 106))
-        self.assertEqual(profile["deployment_defaults"]["cosine_threshold"],
-                         manifest["generation"]["cosine_threshold"])
+        for directory in (KNOWLEDGE, ROOT / "tests/fixtures"):
+            self.assertEqual(load_profile(directory)["deployment_defaults"]["cosine_threshold"], 0.40)
+        self.assertEqual(manifest["generation"]["cosine_threshold"], 0.20)
         instructions = translation_instructions(contexts, ontology, schema)
         self.assertEqual(hashlib.sha256(instructions.encode()).hexdigest(),
                          manifest["instructions_sha256"])

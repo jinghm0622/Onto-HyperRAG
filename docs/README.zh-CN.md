@@ -26,7 +26,7 @@ python -m hyperrag --data knowledge build
 python -m hyperrag --data knowledge retrieve "Which protection policies apply to factory control traffic?"
 ```
 
-随附知识库使用已有标注建图，实验记录中的余弦相似度阈值为 0.20。其他数据目录默认使用 0.40。若要使用论文所述阈值，请显式指定 `--threshold 0.40`。详见[实验配置](../reproduction/README.md)。
+双通道检索的余弦相似度阈值默认为 0.40，每个通道最多返回 20 个初始候选项。
 
 配置模型服务后，以下命令会将 100 条意图发送到指定服务，可能产生费用。它只保存预测和运行开销，不进行 F1 统计。
 

@@ -11,7 +11,7 @@ Use the [main commands](../docs/commands.md#model-backed-translation-and-compari
 | Generation | GPT-5.5, reasoning effort `none`, strict fields and shared constraint vocabulary |
 | Embeddings | `text-embedding-v1`, 1,536 dimensions |
 | Retrieval | Policy-aware dual-channel retrieval, up to 20 initial candidates per channel |
-| Cosine threshold | 0.20 for `knowledge` by default. Other data directories default to 0.40. Use `--threshold 0.40` to apply the manuscript setting explicitly. |
+| Cosine threshold | 0.40 for new runs. Archive replay uses the [recorded configuration](manifest.json). |
 | Hyperedge ranking | Concept overlap 0.40, ontology coverage 0.30, normalized edge weight 0.20 and initial rank 0.10 |
 
 The offline example uses local hashed vectors for functional checks. The model-backed workflow requires API access.

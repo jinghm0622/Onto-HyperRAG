@@ -32,6 +32,7 @@ async def archived_index(args):
         if sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Bundled input changed: {name}")
     profile = load_profile(KNOWLEDGE)
+    profile["deployment_defaults"]["cosine_threshold"] = settings["generation"]["cosine_threshold"]
     contexts, ontology, schema = load_knowledge(KNOWLEDGE)
     if utils.tiktoken is None:
         raise RuntimeError("The archive requires tiktoken and its cached tokenizer.")

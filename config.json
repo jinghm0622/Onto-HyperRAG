@@ -4,7 +4,6 @@
   "embedding_dimension": 1536,
   "reasoning_effort": "none",
   "policy_aware_retrieval": true,
-  "v35_cosine_threshold": 0.20,
   "rerank_weights": {
     "jaccard": 0.4,
     "semantic_completeness": 0.3,

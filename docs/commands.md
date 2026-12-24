@@ -26,7 +26,7 @@ python -m hyperrag --data ../inputs retrieve "Your network intent"
 
 The local demonstration uses source annotations, whitespace tokenization and hashed vectors. It checks the retrieval pipeline without contacting providers. Indexes are cached under the current user's home directory by default. Use `--cache` to choose another external location.
 
-[Configuration](../config.json) controls chunking, top-k, the similarity cutoff and evidence budgets. The bundled `knowledge` directory selects a cutoff of **0.20**. Other directories default to **0.40**. Use `--threshold` to override it for an individual run. The four hyperedge weights apply to concept overlap, ontology type coverage, normalized edge weight and initial rank.
+[Configuration](../config.json) controls chunking, top-k, the similarity cutoff and evidence budgets. Both channels use a default cosine similarity threshold of **0.40**. Use `--threshold` to override it. The four hyperedge weights apply to concept overlap, ontology type coverage, normalized edge weight and initial rank.
 
 ## Model-backed translation and comparison
 

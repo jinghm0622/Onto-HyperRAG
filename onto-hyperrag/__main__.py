@@ -31,8 +31,6 @@ def read_json(path):
 
 def load_profile(directory):
     profile = read_json(ROOT / "config.json")
-    if directory.resolve() == KNOWLEDGE:
-        profile["deployment_defaults"]["cosine_threshold"] = profile["v35_cosine_threshold"]
     return profile
 
 
