@@ -8,7 +8,7 @@ Replace `../inputs`, `../references.json` and `../run` below with paths outside 
 
 | Input | Required fields |
 | --- | --- |
-| `contexts.json` | Array of sources with unique `id`, `text`, canonical `concepts` and `hyperedges`. Each edge has `members` and optional `relation_assertions` with `source`, `relation` and `target`. |
+| `contexts.json` | Array of sources with unique `id` and `text` for automatic extraction. Annotation-based construction also requires canonical `concepts` and `hyperedges`. Each edge has `members` and optional `relation_assertions` with `source`, `relation` and `target`. |
 | `ontology.json` | Map from canonical ID to `type`, optional `aliases`, `synonyms` and `description`. Types are service, constraint, resource, metric, state and action. |
 | `schema.json` | `hyperedge_rules`, `relation_signatures` and `constraint_value_policy.allowed_operators`. Relation signatures use `source_types` and `target_types`. |
 | `intents.json` | Array of unique `id` and `question` pairs for the five-method run. |
@@ -17,22 +17,13 @@ Replace `../inputs`, `../references.json` and `../run` below with paths outside 
 
 For translation, source metadata can supply `constraints_structured` entries with `attribute`, `value`, and an optional `op` and `unit`. The prompt vocabulary is derived from the source metadata. No reference answers enter the generation prompt. See [tests](../tests/test_pipeline.py) for a synthetic interface example.
 
-## Build and retrieve
-
-```sh
-python -m hyperrag --data ../inputs build
-python -m hyperrag --data ../inputs retrieve "Your network intent"
-```
-
-The local demonstration uses source annotations, whitespace tokenization and hashed vectors. It checks the retrieval pipeline without contacting providers. Indexes are cached under the current user's home directory by default. Use `--cache` to choose another external location.
-
-[Configuration](../config.json) controls chunking, top-k, the similarity cutoff and evidence budgets. Both channels use a default cosine similarity threshold of **0.40**. Use `--threshold` to override it. The four hyperedge weights apply to concept overlap, ontology type coverage, normalized edge weight and initial rank.
-
 ## Model-backed translation and comparison
 
 Set `EMB_API_KEY`, `EMB_BASE_URL`, `LLM_API_KEY` and `LLM_BASE_URL` in the environment for compatible endpoints. Model overrides are `EMB_MODEL`, `EMB_DIM`, `LLM_MODEL` and `REASONING_EFFORT`. Online commands send input text to those endpoints and may incur charges.
 
 ```sh
+python -m hyperrag --data ../inputs --online --construction llm build
+python -m hyperrag --data ../inputs --online --construction llm retrieve "Your network intent"
 python -m hyperrag --data ../inputs --online --construction llm translate "Your network intent"
 python -m experiments --data ../inputs run --online --construction llm --output ../run
 ```

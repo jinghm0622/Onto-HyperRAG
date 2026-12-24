@@ -2,56 +2,48 @@
 
 [中文指南](README.zh-CN.md) · [Quick start](../README.md) · [Commands](commands.md)
 
-## Method
+[Install the dependencies](../README.md) and [configure the model endpoints](commands.md#model-backed-translation-and-comparison). The commands below send text to these services and may incur charges.
 
-1. **Network-domain ontology design (III-A).** The [ontology](../knowledge/ontology.json) defines six classes — Service, Constraint, Resource, Metric, State and Action. The [schema](../knowledge/schema.json) specifies the allowed source and target types for directed relations.
-2. **Hypergraph construction (III-B).** For automatic extraction, the model identifies concepts, factual blocks and explicit directed relations. [Ontology alignment](../onto-hyperrag/ontology.py) maps aliases to canonical concepts. Each primary hyperedge contains at least three distinct hypernodes. Identical member sets are merged with their source references.
-3. **Dual-channel hypergraph retrieval (III-C).** The hypernode channel expands to incident hyperedges. The hyperedge channel recovers member hypernodes. Both retrieve source text. [Fusion](../onto-hyperrag/operate.py) keeps hyperedge-channel results first, appends unique items from the hypernode channel and preserves both channels' contributions without weighting their scores.
-4. **Hypergraph-guided evidence generation (III-D).** The system reranks candidate hyperedges and selects supporting text. The [evidence package](../onto-hyperrag/evidence.py) supplies the LLM with relevant concepts, higher-order relations and source references for translation into structured network requirements.
+## Offline knowledge construction
 
-## Run the method
+### Network-domain ontology design (III-A)
 
-The default retrieval threshold is 0.40, with up to 20 initial candidates per channel. See [configuration](../reproduction/README.md) for the encoder and reranking weights.
+The [ontology](../knowledge/ontology.json) defines six classes — Service, Constraint, Resource, Metric, State and Action. The [schema](../knowledge/schema.json) specifies the allowed source and target types for directed relations.
 
-## Automatic construction and translation
+### Hypergraph construction (III-B)
 
-Configure the [model and embedding endpoints](commands.md#model-backed-translation-and-comparison). These commands send text to the configured providers and may incur charges.
+For automatic extraction, the model identifies concepts, factual blocks and explicit directed relations. [Ontology alignment](../onto-hyperrag/ontology.py) maps aliases to canonical concepts. Each primary hyperedge contains at least three distinct hypernodes. Identical member sets are merged with their source references.
+
+Before user queries arrive, build the intent hypergraph and separate hypernode and hyperedge vector indexes. The `--online` flag enables model API calls during construction.
 
 ```sh
 python -m hyperrag --data knowledge --online --construction llm build
-python -m hyperrag --data knowledge --online --construction llm retrieve "Which protection policies apply to factory control traffic?"
-python -m hyperrag --data knowledge --online --construction llm translate "Which protection policies apply to factory control traffic?"
 ```
 
-The model extracts facts from source text under ontology guidance. The system validates candidate hyperedges and builds separate hypernode and hyperedge indexes. Keep `--construction llm` on all three commands to reuse these indexes. Inspect `intent_frame`, `verification` and `evidence` in the translation output.
+## Online intent translation
 
-## Follow one intent offline
+### Dual-channel hypergraph retrieval (III-C)
+
+Ontology-constrained query normalization yields entity and relation keywords. Each channel retrieves up to 20 initial candidates using a cosine similarity threshold of 0.40. The hypernode channel expands to incident hyperedges. The hyperedge channel recovers member hypernodes. Both retrieve source text. [Fusion](../onto-hyperrag/operate.py) keeps hyperedge-channel results first, appends unique items from the hypernode channel and preserves both channels' contributions without weighting their scores.
+
+Use the intent in Fig. 1 to inspect the evidence retrieved for emergency traffic prioritization and video rerouting during congestion.
 
 ```sh
-python -m hyperrag --data tests/fixtures retrieve "Apply the documented delay and throughput limits to the Lumen stream."
+python -m hyperrag --data knowledge --online --construction llm retrieve "Prioritize emergency traffic and reroute video under congestion."
 ```
 
-The query names two metrics without giving their values. Find `demo-limits` in `source_chunks`. The passage supplies both limits. In `reranked_hyperedges`, inspect the edge containing `lumen_service`, `delay` and `throughput`. Its `retrieval_channels` field records how it was found.
+### Hypergraph-guided evidence generation (III-D)
 
-The offline path builds an index from annotated sources and uses hashed vectors. It stops at evidence retrieval. The [reference frame](../tests/fixtures/reference/questions.json) for `demo-medium` encodes these two requirements under `constraints`.
+The system reranks candidate hyperedges and selects supporting text. The [evidence package](../onto-hyperrag/evidence.py) supplies the LLM with relevant concepts, higher-order relations and source references for translation into structured network requirements.
 
-```json
-{
-  "lumen_service.delay": {"op": "<", "value": 17, "unit": "ms"},
-  "lumen_service.throughput": {"op": ">=", "value": 8, "unit": "Mbps"}
-}
+Hyperedge reranking combines Jaccard concept overlap (0.40), ontology coverage (0.30), normalized hyperedge weight (0.20) and initial-rank score (0.10).
+
+The following command runs retrieval, evidence selection and translation together using the existing indexes.
+
+```sh
+python -m hyperrag --data knowledge --online --construction llm translate "Prioritize emergency traffic and reroute video under congestion."
 ```
-
-## Retrieval ablations
-
-See the [two panels and command-line options](../experiments/ablation/README.md). Run `python -m experiments.ablation --help` at the project root.
 
 ## Evaluation
 
-The [100 development intents](../datatest/intents.json) contain IDs and questions only. The [evaluation commands](commands.md#evaluation) require separate references for scoring. See [synthetic examples](../tests/fixtures/README.md) for sample inputs.
-
-## Offline tests
-
-```sh
-python -m unittest discover -s tests -v
-```
+The [100 development intents](../datatest/intents.json) contain only IDs and questions. Scoring requires separate reference annotations. See the [evaluation commands](commands.md#evaluation) and [ablation guide](../experiments/ablation/README.md).

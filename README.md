@@ -22,13 +22,17 @@ python -m pip install -r requirements.txt
 
 Configure the [model and embedding endpoints](docs/commands.md#model-backed-translation-and-comparison). The commands below send source text and queries to those services and may incur charges.
 
+**Offline knowledge construction.** Before processing user intents, extract facts from the network corpus and build the hypergraph and its two vector indexes. The `--online` flag enables API calls during this preparation stage.
+
 ```sh
 python -m hyperrag --data knowledge --online --construction llm build
-python -m hyperrag --data knowledge --online --construction llm retrieve "Which protection policies apply to factory control traffic?"
-python -m hyperrag --data knowledge --online --construction llm translate "Which protection policies apply to factory control traffic?"
 ```
 
-The first command builds the hypergraph and both vector indexes. The next two reuse them for retrieval and translation. For a local demonstration without API calls, see the [offline example](docs/README.md#follow-one-intent-offline).
+**Online intent translation.** For the intent in Fig. 1, the retrieval module searches the indexes and selects evidence. The LLM uses that evidence to generate structured network requirements.
+
+```sh
+python -m hyperrag --data knowledge --online --construction llm translate "Prioritize emergency traffic and reroute video under congestion."
+```
 
 ## Resources
 

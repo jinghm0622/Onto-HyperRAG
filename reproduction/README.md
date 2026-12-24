@@ -15,7 +15,7 @@ Use the [main commands](../docs/commands.md#model-backed-translation-and-compari
 | Cosine threshold | 0.40 |
 | Hyperedge ranking | Jaccard concept overlap 0.40, ontology coverage 0.30, normalized hyperedge weight 0.20 and initial-rank score 0.10 |
 
-The offline example uses source annotations and local hashed vectors for functional checks. The model-backed workflow requires API access.
+The [automatic construction workflow](../docs/README.md) uses model APIs to prepare the indexes before online intent translation.
 
 ## Interpreting comparisons
 
