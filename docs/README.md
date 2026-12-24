@@ -2,7 +2,7 @@
 
 [中文指南](README.zh-CN.md) · [Project setup](../README.md) · [Example files](../tests/fixtures/README.md)
 
-The [100 test questions](../datatest/intents.json) contain only IDs and intent text. See the [V3.5 run notes](../reproduction/README.md) for the matching knowledge files. This walkthrough uses separate synthetic fixtures.
+The [100 test questions](../datatest/intents.json) contain only IDs and intent text. See the [experiment settings](../reproduction/README.md) for the matching knowledge files. This walkthrough uses separate synthetic fixtures.
 
 Run these commands from the project root after installing the dependencies.
 
@@ -42,9 +42,16 @@ See the [two panels and command-line options](../experiments/ablation/README.md)
 | Stage | Entry point |
 | --- | --- |
 | Ontology and construction | [Concept alignment](../onto-hyperrag/ontology.py), [schema](../onto-hyperrag/ontology_schema.py), [index_documents](../onto-hyperrag/index.py) and [extraction prompts](../onto-hyperrag/prompt.py) |
-| Dual-channel retrieval | [operate.py](../onto-hyperrag/operate.py) expands nodes to incident edges and edges to member nodes. `_merge_retrieval_items` combines results with edge-channel items first and preserves channel labels. |
+| Dual-channel retrieval | [operate.py](../onto-hyperrag/operate.py) expands nodes to incident edges and edges to member nodes. `merge_channel_contexts` combines results with edge-channel items first and preserves channel labels. |
 | Evidence selection | [prepare_translation_evidence](../onto-hyperrag/evidence.py) selects supporting text and hyperedges. The four weights in [config.json](../config.json) rerank hyperedges after fusion. |
 | Translation | [translate](../onto-hyperrag/evidence.py) sends the intent and selected evidence with [task instructions](../onto-hyperrag/vocabulary.py) and [checks the frame](../onto-hyperrag/requirement_alignment.py). |
 | Evaluation | [Five methods](../experiments/baselines.py), [slot matching](../experiments/slots.py), [metrics and bootstrap](../experiments/metrics.py), [execution and profiling](../experiments/runner.py) |
 
-The scorer reads the assigned complexity label from each reference. It scores service, constraint concept, constraint value, action and resource. Conditions supply context. Comparisons preserve operators and units, so `< 17 ms` and `<= 17 ms` differ. See the [project README](../README.md) for comparison and scoring commands.
+The scorer reads the assigned complexity label from each reference. It scores service, constraint concept, constraint value, action and resource. Conditions supply context. Comparisons preserve operators and units, so `< 17 ms` and `<= 17 ms` differ. See the [command reference](commands.md) for comparison and scoring commands.
+
+
+## Offline tests
+
+```sh
+python -m unittest discover -s tests -v
+```
